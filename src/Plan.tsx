@@ -1,0 +1,430 @@
+import { useLayoutEffect, useRef, useState, useEffect } from "react";
+import {
+  Armchair,
+  Expand,
+  Minus,
+  Plus,
+  X,
+  Grid2X2,
+  Box,
+  RotateCcw,
+  RotateCw,
+  Trash2,
+  Undo2,
+  Search,
+  Move3d,
+  Scan,
+  ChevronDown,
+  Camera,
+} from "lucide-react";
+import { Room, Furniture, area, num, uid } from "./model";
+import { sizes, fit, fits, place, overlaps } from "./layout";
+import { scene } from "./scene";
+export function Plan({
+  r,
+  update,
+  search,
+}: {
+  r: Room;
+  update: (s: Partial<Room>) => void;
+  search: (q: string) => void;
+}) {
+  const [zoom, Z] = useState(1),
+    [full, F] = useState(false),
+    [grid, G] = useState(false),
+    [menu, M] = useState(false),
+    [id, select] = useState(""),
+    [top, view] = useState(false),
+    [angle, A] = useState(32),
+    [pitch, P] = useState(32);
+  const canvas = useRef<HTMLCanvasElement>(null),
+    projection = useRef<ReturnType<typeof scene> | null>(null);
+  const drag = useRef<{
+    x: number;
+    y: number;
+    a: number;
+    p: number;
+    f?: Furniture;
+    moved: boolean;
+  } | null>(null);
+  const [history, H] = useState<Furniture[][]>([]);
+  const remember = () => H((h) => [...h.slice(-29), r.furn]);
+  const setFurniture = (f: Furniture) =>
+    update({
+      furn: r.furn.map((g) =>
+        g.id === f.id ? fit({ ...f, example: false }, r) : g,
+      ),
+    });
+  const selected = r.furn.find((f) => f.id === id);
+  const turn = (angle: number) => {
+    if (selected) setFurniture({ ...selected, angle });
+  };
+  const reset = () => {
+    Z(1);
+    A(32);
+    P(32);
+  };
+  const remove = () => {
+    remember();
+    update({ furn: r.furn.filter((f) => f.id !== id) });
+    select("");
+  };
+  useLayoutEffect(() => {
+    const el = canvas.current!;
+    const draw = () => {
+      projection.current = scene(el, r, angle, pitch, zoom, top, grid, id);
+    };
+    draw();
+    const observer = new ResizeObserver(draw);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [r, angle, pitch, zoom, top, grid, id]);
+  useEffect(() => {
+    function esc(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        if (menu) M(false);
+        else if (full) F(false);
+        else select("");
+      }
+    }
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [menu, full]);
+  function hit(e: React.PointerEvent<HTMLCanvasElement>) {
+    const b = e.currentTarget.getBoundingClientRect();
+    return projection.current?.hit(e.clientX - b.left, e.clientY - b.top) || "";
+  }
+  return (
+    <div className={"planblock " + (full ? "full" : "")}>
+      <div className="cardhead">
+        <h2>
+          <Box />
+          План помещения
+        </h2>
+        <div className="actions">
+          <div className="views">
+            {["2D", "3D"].map((v, i) => (
+              <button
+                key={v}
+                aria-pressed={top === (i === 0)}
+                onClick={() => {
+                  view(!i);
+                  Z(1);
+                }}
+              >
+                {v}
+              </button>
+            ))}
+          </div>
+          <button
+            title="Сетка 50 см"
+            aria-pressed={grid}
+            onClick={() => G(!grid)}
+          >
+            <Grid2X2 />
+          </button>
+          <button
+            title="Скачать вид комнаты"
+            onClick={() => {
+              const el = canvas.current!,
+                img = document.createElement("canvas");
+              img.width = el.width;
+              img.height = el.height;
+              const c = img.getContext("2d")!;
+              c.fillStyle = "#f0f1ed";
+              c.fillRect(0, 0, img.width, img.height);
+              c.drawImage(el, 0, 0);
+              const a = document.createElement("a");
+              a.href = img.toDataURL();
+              a.download = r.type + ".png";
+              a.click();
+            }}
+          >
+            <Camera />
+          </button>
+          <button
+            title={full ? "Свернуть" : "Развернуть план"}
+            onClick={() => F(!full)}
+          >
+            {full ? <X /> : <Expand />}
+          </button>
+        </div>
+      </div>
+      <div className="stage">
+        <canvas
+          ref={canvas}
+          tabIndex={0}
+          aria-label="План комнаты. Перетащите мебель или фон для поворота камеры. Стрелки перемещают выбранный предмет."
+          onKeyDown={(e) => {
+            if (!selected) return;
+            if (e.key === "Delete") remove();
+            if (e.key.startsWith("Arrow")) {
+              e.preventDefault();
+              remember();
+              const d = e.shiftKey ? 0.1 : 0.01;
+              setFurniture({
+                ...selected,
+                x:
+                  selected.x +
+                  ((Number(e.key === "ArrowRight") -
+                    Number(e.key === "ArrowLeft")) *
+                    d) /
+                    r.w,
+                y:
+                  selected.y +
+                  ((Number(e.key === "ArrowDown") -
+                    Number(e.key === "ArrowUp")) *
+                    d) /
+                    r.h,
+              });
+            }
+          }}
+          onPointerDown={(e) => {
+            if (!e.isPrimary) return;
+            M(false);
+            e.currentTarget.setPointerCapture(e.pointerId);
+            const key = hit(e);
+            select(key);
+            drag.current = {
+              x: e.clientX,
+              y: e.clientY,
+              a: angle,
+              p: pitch,
+              f: r.furn.find((f) => f.id === key),
+              moved: false,
+            };
+          }}
+          onPointerMove={(e) => {
+            if (!e.isPrimary) return;
+            const d = drag.current;
+            if (!d) {
+              e.currentTarget.style.cursor = hit(e)
+                ? "move"
+                : top
+                  ? "default"
+                  : "grab";
+              return;
+            }
+            const x = e.clientX - d.x,
+              y = e.clientY - d.y;
+            if (Math.hypot(x, y) < 2 && !d.moved) return;
+            if (d.f) {
+              if (!d.moved) remember();
+              const [dx, dy] = projection.current!.unproject(x, y);
+              setFurniture({
+                ...d.f,
+                x: d.f.x + dx / r.w,
+                y: d.f.y + dy / r.h,
+              });
+            } else if (!top) {
+              A(d.a - x * 0.53);
+              P(Math.min(78, Math.max(14, d.p + y * 0.28)));
+            }
+            d.moved = true;
+          }}
+          onLostPointerCapture={() => (drag.current = null)}
+          onPointerUp={() => (drag.current = null)}
+          onPointerCancel={() => (drag.current = null)}
+        />
+        <div className="stageInfo">
+          <span>
+            {r.type} · {num(area(r), 2)} м²
+          </span>
+          <small>
+            {num(r.w, 2)} × {num(r.h, 2)} м
+          </small>
+        </div>
+        <div className="plan-bottom">
+          <div className="zooms">
+            <button
+              title="Отменить действие"
+              disabled={!history.length}
+              onClick={() => {
+                update({ furn: history.at(-1)!.map((f) => fit(f, r)) });
+                H(history.slice(0, -1));
+                select("");
+              }}
+            >
+              <Undo2 />
+            </button>
+            {!top && (
+              <>
+                <button
+                  title="Повернуть комнату влево"
+                  onClick={() => A(angle - 30)}
+                >
+                  <RotateCcw />
+                </button>
+                <button
+                  title="Повернуть комнату вправо"
+                  onClick={() => A(angle + 30)}
+                >
+                  <RotateCw />
+                </button>
+              </>
+            )}
+          </div>
+          <div className="zooms">
+            <button
+              title="Уменьшить"
+              disabled={zoom <= 0.5}
+              onClick={() => Z(Math.max(0.5, zoom - 0.1))}
+            >
+              <Minus />
+            </button>
+            <button title="Сбросить вид" onClick={reset}>
+              {Math.round(zoom * 100)}%
+            </button>
+            <button
+              title="Увеличить"
+              disabled={zoom >= 2}
+              onClick={() => Z(Math.min(2, zoom + 0.1))}
+            >
+              <Plus />
+            </button>
+          </div>
+        </div>
+      </div>
+      <div className="tools">
+        <div className="toolrow">
+          <div className="objectSelect">
+            <Armchair />
+            <select
+              aria-label="Выбрать предмет"
+              value={selected?.id || ""}
+              onChange={(e) => select(e.target.value)}
+            >
+              <option value="">Мебель ({r.furn.length})</option>
+              {r.furn.map((f, i) => (
+                <option value={f.id} key={f.id}>
+                  {f.type} · {i + 1}
+                </option>
+              ))}
+            </select>
+            <ChevronDown />
+          </div>
+          <button
+            className="addf"
+            aria-expanded={menu}
+            onClick={() => M(!menu)}
+          >
+            {menu ? <X /> : <Plus />}Добавить мебель
+          </button>
+        </div>
+        {menu && (
+          <div className="palette">
+            {Object.keys(sizes).map((type) => (
+              <button
+                key={type}
+                onClick={() => {
+                  remember();
+                  const f = place(
+                    { id: uid(), type, x: 0.5, y: 0.5, angle: 0 },
+                    r,
+                  );
+                  update({ furn: [...r.furn, f] });
+                  select(f.id);
+                  M(false);
+                }}
+              >
+                {type}
+                <Plus />
+              </button>
+            ))}
+          </div>
+        )}
+        {selected ? (
+          <>
+            <div className="turn">
+              <button
+                title="Повернуть на −15°"
+                onClick={() => {
+                  remember();
+                  turn((selected.angle + 345) % 360);
+                }}
+              >
+                <RotateCcw />
+              </button>
+              <input
+                type="range"
+                min="0"
+                max="360"
+                step="1"
+                value={selected.angle}
+                aria-label="Поворот мебели"
+                onPointerDown={remember}
+                onKeyDown={(e) => {
+                  if (!e.repeat) remember();
+                }}
+                onChange={(e) => turn(+e.target.value)}
+              />
+              <button
+                title="Повернуть на 15°"
+                onClick={() => {
+                  remember();
+                  turn((selected.angle + 15) % 360);
+                }}
+              >
+                <RotateCw />
+              </button>
+              <label key={selected.id + "-" + selected.angle}>
+                <input
+                  type="number"
+                  aria-label="Угол в градусах"
+                  min={0}
+                  max={360}
+                  defaultValue={selected.angle}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") e.currentTarget.blur();
+                  }}
+                  onBlur={(e) => {
+                    const n = Math.round(+e.target.value);
+                    if (n !== selected.angle && n >= 0 && n <= 360) {
+                      remember();
+                      turn(n);
+                    } else e.target.value = String(selected.angle);
+                  }}
+                />
+                °
+              </label>
+              <button
+                title="Найти цену в Беларуси"
+                onClick={() => {
+                  F(false);
+                  search(selected.type);
+                }}
+              >
+                <Search />
+              </button>
+              <button title="Удалить предмет" onClick={remove}>
+                <Trash2 />
+              </button>
+            </div>
+            <div className="objmeta">
+              <span>
+                {sizes[selected.type]
+                  .map((v) => Math.round(v * 100))
+                  .join(" × ")}{" "}
+                см
+              </span>
+              <b role="status">
+                {!fits(selected, r)
+                  ? "Не помещается в комнате"
+                  : overlaps(selected, r)
+                    ? "Предметы пересекаются"
+                    : ""}
+              </b>
+            </div>
+          </>
+        ) : (
+          <p>
+            <Move3d />
+            {top
+              ? "Выберите предмет, чтобы переместить или повернуть его"
+              : "Тяните за фон, чтобы вращать комнату, или за мебель, чтобы двигать её"}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}

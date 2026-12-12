@@ -1,0 +1,2273 @@
+{
+ "ламинат": [
+  {
+   "name": "Ламинат EGGER Дуб Харридж натуральный EBL053",
+   "url": "https://catalog.onliner.by/laminate/egger/eggeebl053",
+   "price": 24.7,
+   "schema": "laminate",
+   "category": "Ламинат"
+  },
+  {
+   "name": "Ламинат EGGER Дуб Белый песок EPL219",
+   "url": "https://catalog.onliner.by/laminate/egger/eggeepl219",
+   "price": 24.9,
+   "schema": "laminate",
+   "category": "Ламинат"
+  },
+  {
+   "name": "Ламинат EGGER Pro Classic 4V Дуб Бардолино 30119 EPL035",
+   "url": "https://catalog.onliner.by/laminate/egger/eggeproclassic4v",
+   "price": 27.9,
+   "schema": "laminate",
+   "category": "Ламинат"
+  },
+  {
+   "name": "Ламинат EGGER Classic Дуб Муром EPL139",
+   "url": "https://catalog.onliner.by/laminate/egger/epl139241627",
+   "price": 28.0,
+   "schema": "laminate",
+   "category": "Ламинат"
+  },
+  {
+   "name": "Герметик Soudal Паркет ламинат дуб 280 мл",
+   "url": "https://catalog.onliner.by/soundproofing/soudal/1191292331",
+   "price": 18.97,
+   "schema": "soundproofing",
+   "category": "Звуко- и виброизоляция помещений"
+  },
+  {
+   "name": "Ламинат EGGER Pro Classic 4V EPL189 Дуб Мелба бежевый",
+   "url": "https://catalog.onliner.by/laminate/egger/classic4vepl189",
+   "price": 26.81,
+   "schema": "laminate",
+   "category": "Ламинат"
+  },
+  {
+   "name": "Ламинат EGGER Дуб Ронгбук натуральный EPL208",
+   "url": "https://catalog.onliner.by/laminate/egger/eggeepl208",
+   "price": 25.3,
+   "schema": "laminate",
+   "category": "Ламинат"
+  },
+  {
+   "name": "Герметик Soudal Паркет ламинат вишня 280 мл",
+   "url": "https://catalog.onliner.by/soundproofing/soudal/11912923",
+   "price": 32.15,
+   "schema": "soundproofing",
+   "category": "Звуко- и виброизоляция помещений"
+  }
+ ],
+ "диван": [
+  {
+   "name": "Диван Луховицкая Мебельная Фабрика Лондон (рогожка серая)",
+   "url": "https://catalog.onliner.by/divan/lmf/divanlondon2",
+   "price": 640.0,
+   "schema": "divan",
+   "category": "Диваны"
+  },
+  {
+   "name": "Диван Mio Tesoro Мона 009 (Alliance 994)",
+   "url": "https://catalog.onliner.by/divan/miotesoro/miotmona009allko",
+   "price": 1139.0,
+   "schema": "divan",
+   "category": "Диваны"
+  },
+  {
+   "name": "Диван Krasawick Клевер KW 1055 (темное дерево/бежевый)",
+   "url": "https://catalog.onliner.by/divan/krasawick/kw1055dw",
+   "price": 2450.0,
+   "schema": "divan",
+   "category": "Диваны"
+  },
+  {
+   "name": "Угловой диван Mio Tesoro Santos 4УС (Light Grey)",
+   "url": "https://catalog.onliner.by/divan/miotesoro/miotsantos4uslig",
+   "price": 2366.0,
+   "schema": "divan",
+   "category": "Диваны"
+  },
+  {
+   "name": "Угловой диван Stolline Маркиз 05 У(П)Л (Aloba 04)",
+   "url": "https://catalog.onliner.by/divan/stoline/05aloba04",
+   "price": 1359.0,
+   "schema": "divan",
+   "category": "Диваны"
+  },
+  {
+   "name": "Угловой диван Bobrovmebel Влада 8/2удн + 60см левый ТНЦ + полка и пенал (микровелюр симпл 42 бежевый)",
+   "url": "https://catalog.onliner.by/divan/bobrovap/bobrvlada82udnv3",
+   "price": 2989.3,
+   "schema": "divan",
+   "category": "Диваны"
+  },
+  {
+   "name": "Угловой диван Mio Tesoro Канто с пуфом (Grain 190)",
+   "url": "https://catalog.onliner.by/divan/miotesoro/miotkantospufowk",
+   "price": 1426.0,
+   "schema": "divan",
+   "category": "Диваны"
+  },
+  {
+   "name": "Угловой диван Лига диванов Лига-160 универсальный 139401Век (велюр серый)",
+   "url": "https://catalog.onliner.by/divan/ligadivanov/139401vek",
+   "price": 2098.82,
+   "schema": "divan",
+   "category": "Диваны"
+  },
+  {
+   "name": "Диван Аквилон Оптимус 1 НПБ (парма велюр 21 светло-серый)",
+   "url": "https://catalog.onliner.by/divan/akvilonbed/optimus1npbparko",
+   "price": 2667.97,
+   "schema": "divan",
+   "category": "Диваны"
+  },
+  {
+   "name": "Угловой диван Лига диванов Лига-065 правый 129797 (рогожка Амур 02 бежевый)",
+   "url": "https://catalog.onliner.by/divan/ligadivanov/129797",
+   "price": 1961.0,
+   "schema": "divan",
+   "category": "Диваны"
+  }
+ ],
+ "кресло": [
+  {
+   "name": "Игровое (геймерское) кресло Evolution Nomad (camo)",
+   "url": "https://catalog.onliner.by/office_chair/evolutionneolink/4812755011691",
+   "price": 889.0,
+   "schema": "office_chair",
+   "category": "Офисные кресла и стулья"
+  },
+  {
+   "name": "Игровое (геймерское) кресло Evolution Rebel Girl Edition V1",
+   "url": "https://catalog.onliner.by/office_chair/evolutionneolink/4812755011653",
+   "price": 699.0,
+   "schema": "office_chair",
+   "category": "Офисные кресла и стулья"
+  },
+  {
+   "name": "Офисное кресло Evolution Neo Libre (черный)",
+   "url": "https://catalog.onliner.by/office_chair/evolutionneolink/neolibre",
+   "price": 1149.0,
+   "schema": "office_chair",
+   "category": "Офисные кресла и стулья"
+  },
+  {
+   "name": "Игровое (геймерское) кресло Evolution Player One X-Base Fabric (черный)",
+   "url": "https://catalog.onliner.by/office_chair/evolutionneolink/4812755011646",
+   "price": 999.0,
+   "schema": "office_chair",
+   "category": "Офисные кресла и стулья"
+  },
+  {
+   "name": "Офисное кресло Evolution Pulse (красный)",
+   "url": "https://catalog.onliner.by/office_chair/evolutionneolink/4812755011776",
+   "price": 732.0,
+   "schema": "office_chair",
+   "category": "Офисные кресла и стулья"
+  },
+  {
+   "name": "Офисное кресло Evolution Axis (серый)",
+   "url": "https://catalog.onliner.by/office_chair/evolutionneolink/4812755011714",
+   "price": 552.0,
+   "schema": "office_chair",
+   "category": "Офисные кресла и стулья"
+  },
+  {
+   "name": "Игровое (геймерское) кресло Evolution Pure (серый)",
+   "url": "https://catalog.onliner.by/office_chair/evolutionneolink/4812755011844",
+   "price": 1092.0,
+   "schema": "office_chair",
+   "category": "Офисные кресла и стулья"
+  },
+  {
+   "name": "Кресло-качалка Mio Tesoro Монга (светло-серый)",
+   "url": "https://catalog.onliner.by/interior_chair/miotesoro/mongagrey",
+   "price": 259.0,
+   "schema": "interior_chair",
+   "category": "Кресла"
+  },
+  {
+   "name": "Игровое (геймерское) кресло King Style Pluffy Fabric Black (светло-серый)",
+   "url": "https://catalog.onliner.by/office_chair/king_style/pluffyfabricblac",
+   "price": 575.0,
+   "schema": "office_chair",
+   "category": "Офисные кресла и стулья"
+  },
+  {
+   "name": "Игровое (геймерское) кресло Evolution Invictus Fabric (черный)",
+   "url": "https://catalog.onliner.by/office_chair/evolutionneolink/invictusfabricbl",
+   "price": 739.0,
+   "schema": "office_chair",
+   "category": "Офисные кресла и стулья"
+  }
+ ],
+ "кровать": [
+  {
+   "name": "Кровать Mio Tesoro 160x200 (№5/велюр серый)",
+   "url": "https://catalog.onliner.by/bed/miotesoro/miot160x200no5ve",
+   "price": 249.0,
+   "schema": "bed",
+   "category": "Кровати"
+  },
+  {
+   "name": "Кровать Лига диванов Лига-138 180 с ПМ 138103 (велюр Brut 17 коричневый)",
+   "url": "https://catalog.onliner.by/bed/ligadivanov/138103",
+   "price": 3045.36,
+   "schema": "bed",
+   "category": "Кровати"
+  },
+  {
+   "name": "Кровать Трия каркас кроватиТесса Тип 2 160x200 / 201.010.000 (белый жемчуг/белый глянец)",
+   "url": "https://catalog.onliner.by/bed/triya/karkaskrovatites",
+   "price": 523.0,
+   "schema": "bed",
+   "category": "Кровати"
+  },
+  {
+   "name": "Кровать Anrex Doorset 160 (дуб наварра)",
+   "url": "https://catalog.onliner.by/bed/anrex/716337",
+   "price": 673.0,
+   "schema": "bed",
+   "category": "Кровати"
+  },
+  {
+   "name": "Кровать Mio Tesoro Империал 160x200 (№4/велюр серый)",
+   "url": "https://catalog.onliner.by/bed/miotesoro/miotimperial160x",
+   "price": 424.0,
+   "schema": "bed",
+   "category": "Кровати"
+  },
+  {
+   "name": "Кровать Anrex Doorset 180 (дуб наварра)",
+   "url": "https://catalog.onliner.by/bed/anrex/716343",
+   "price": 725.0,
+   "schema": "bed",
+   "category": "Кровати"
+  },
+  {
+   "name": "Кровать ДСВ Мори КРМ 1600.1 (белый)",
+   "url": "https://catalog.onliner.by/bed/dsvmeb/kpm16001",
+   "price": 291.0,
+   "schema": "bed",
+   "category": "Кровати"
+  },
+  {
+   "name": "Кровать Anrex Toscana New 160 с ПМ (персидский жемчуг/каньон)",
+   "url": "https://catalog.onliner.by/bed/anrex/anretoscananew16",
+   "price": 753.0,
+   "schema": "bed",
+   "category": "Кровати"
+  },
+  {
+   "name": "Кровать Anrex Oskar 140x200 с подъемником",
+   "url": "https://catalog.onliner.by/bed/anrex/anrexoskar6",
+   "price": 829.0,
+   "schema": "bed",
+   "category": "Кровати"
+  },
+  {
+   "name": "Кровать Трия Шелли 180x200 Тип 1 (велюр Confetti Silver)",
+   "url": "https://catalog.onliner.by/bed/triya/selli180x200tip1",
+   "price": 725.83,
+   "schema": "bed",
+   "category": "Кровати"
+  }
+ ],
+ "телевизор": [
+  {
+   "name": "MiniLED телевизор Quantum 43UM7BQ",
+   "url": "https://catalog.onliner.by/tv/quantumtechno/43um7bq",
+   "price": 1583.0,
+   "schema": "tv",
+   "category": "Телевизоры"
+  },
+  {
+   "name": "OLED телевизор Samsung Vision AI S99H QE55S99HATXXU",
+   "url": "https://catalog.onliner.by/tv/samsung/qe55s99hatxxu",
+   "price": 7970.0,
+   "schema": "tv",
+   "category": "Телевизоры"
+  },
+  {
+   "name": "MiniLED телевизор TCL 55C6K",
+   "url": "https://catalog.onliner.by/tv/tcl/tcl55c6k",
+   "price": 2098.55,
+   "schema": "tv",
+   "category": "Телевизоры"
+  },
+  {
+   "name": "MiniLED телевизор TCL 65C6K",
+   "url": "https://catalog.onliner.by/tv/tcl/tcl65c6k",
+   "price": 2830.0,
+   "schema": "tv",
+   "category": "Телевизоры"
+  },
+  {
+   "name": "MiniLED телевизор Xiaomi TV S Mini LED 55\" 2026 (международная версия)",
+   "url": "https://catalog.onliner.by/tv/xiaomi/l55mcsru",
+   "price": 1664.0,
+   "schema": "tv",
+   "category": "Телевизоры"
+  },
+  {
+   "name": "MiniLED телевизор LG QNED evo AI QNED83 55QNED83B6A",
+   "url": "https://catalog.onliner.by/tv/lg/55qned83b6a",
+   "price": 2111.71,
+   "schema": "tv",
+   "category": "Телевизоры"
+  },
+  {
+   "name": "OLED телевизор LG OLED evo AI C6 OLED55C6RLA",
+   "url": "https://catalog.onliner.by/tv/lg/oled55c6rla",
+   "price": 4206.55,
+   "schema": "tv",
+   "category": "Телевизоры"
+  },
+  {
+   "name": "OLED телевизор LG OLED evo AI C6 OLED48C6RLA",
+   "url": "https://catalog.onliner.by/tv/lg/oled48c6rla",
+   "price": 3045.02,
+   "schema": "tv",
+   "category": "Телевизоры"
+  },
+  {
+   "name": "MiniLED телевизор Xiaomi TV X Mini LED 43\" 2026 L43MC-SMRU (международная версия)",
+   "url": "https://catalog.onliner.by/tv/xiaomi/l43mcsmru",
+   "price": 1195.0,
+   "schema": "tv",
+   "category": "Телевизоры"
+  },
+  {
+   "name": "MiniLED телевизор Xiaomi TV S Pro Mini LED 55\" 2026 L55MB-SRU (международная версия)",
+   "url": "https://catalog.onliner.by/tv/xiaomi/l55mbsru",
+   "price": 2099.0,
+   "schema": "tv",
+   "category": "Телевизоры"
+  }
+ ],
+ "торшер": [
+  {
+   "name": "Торшер Ikea Барласт 104.303.68",
+   "url": "https://catalog.onliner.by/desk_lamp/ikea/10430368",
+   "price": 116.93,
+   "schema": "desk_lamp",
+   "category": "Настольные лампы, торшеры, ночники"
+  },
+  {
+   "name": "Торшер Electric Light 1500 (белый)",
+   "url": "https://catalog.onliner.by/desk_lamp/electriclight/1500wh",
+   "price": 130.0,
+   "schema": "desk_lamp",
+   "category": "Настольные лампы, торшеры, ночники"
+  },
+  {
+   "name": "Торшер Ikea Strandad 30566737",
+   "url": "https://catalog.onliner.by/desk_lamp/ikea/ikea30566737",
+   "price": 114.77,
+   "schema": "desk_lamp",
+   "category": "Настольные лампы, торшеры, ночники"
+  },
+  {
+   "name": "Торшер AksHome Satellite L E27 (черный)",
+   "url": "https://catalog.onliner.by/desk_lamp/sedia/aksh121686",
+   "price": 108.4,
+   "schema": "desk_lamp",
+   "category": "Настольные лампы, торшеры, ночники"
+  },
+  {
+   "name": "Торшер Electric Light 1000 ver.1 (белый)",
+   "url": "https://catalog.onliner.by/desk_lamp/electriclight/1000ver1w",
+   "price": 104.0,
+   "schema": "desk_lamp",
+   "category": "Настольные лампы, торшеры, ночники"
+  },
+  {
+   "name": "Торшер Ikea Pilskott 90478120",
+   "url": "https://catalog.onliner.by/desk_lamp/ikea/ikea90478120",
+   "price": 374.09,
+   "schema": "desk_lamp",
+   "category": "Настольные лампы, торшеры, ночники"
+  },
+  {
+   "name": "Торшер Ikea Nymane 80336758",
+   "url": "https://catalog.onliner.by/desk_lamp/ikea/ikea80336758",
+   "price": 295.21,
+   "schema": "desk_lamp",
+   "category": "Настольные лампы, торшеры, ночники"
+  },
+  {
+   "name": "Торшер Ambrella TR TR97615",
+   "url": "https://catalog.onliner.by/desk_lamp/ambrella/ambrtr97615",
+   "price": 71.1,
+   "schema": "desk_lamp",
+   "category": "Настольные лампы, торшеры, ночники"
+  },
+  {
+   "name": "Торшер Ikea Lauters 30405042",
+   "url": "https://catalog.onliner.by/desk_lamp/ikea/ikea30405042",
+   "price": 276.0,
+   "schema": "desk_lamp",
+   "category": "Настольные лампы, торшеры, ночники"
+  },
+  {
+   "name": "Торшер Ikea Sambord 60549402",
+   "url": "https://catalog.onliner.by/desk_lamp/ikea/ikea60549402",
+   "price": 183.49,
+   "schema": "desk_lamp",
+   "category": "Настольные лампы, торшеры, ночники"
+  }
+ ],
+ "краска интерьерная": [
+  {
+   "name": "Краска Palizh Интерьерная моющаяся 3.7 кг (халва)",
+   "url": "https://catalog.onliner.by/paints/palizh/interernayamoy15",
+   "price": 58.83,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Palizh Акриловая интерьерная моющаяся 3.7 кг (туман)",
+   "url": "https://catalog.onliner.by/paints/palizh/paliakrilovaail9",
+   "price": 71.26,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Palizh Акриловая интерьерная моющаяся 3.7 кг (кварц)",
+   "url": "https://catalog.onliner.by/paints/palizh/paliakrilovaaimj",
+   "price": 60.73,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Palizh Акриловая интерьерная моющаяся 3.3 кг (графит)",
+   "url": "https://catalog.onliner.by/paints/palizh/paliakrilovaaint",
+   "price": 77.05,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Farbitex Акриловая интерьерная 3 кг (белый)",
+   "url": "https://catalog.onliner.by/paints/farben/1064010",
+   "price": 63.25,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Farbitex Акриловая интерьерная 6 кг (белый)",
+   "url": "https://catalog.onliner.by/paints/farben/1068010",
+   "price": 35.07,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Farbitex Акриловая интерьерная 25 кг (белый)",
+   "url": "https://catalog.onliner.by/paints/farben/1077010",
+   "price": 139.38,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Farbitex Акриловая интерьерная 13 кг (белый)",
+   "url": "https://catalog.onliner.by/paints/farben/1090010",
+   "price": 63.54,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Farbitex Акриловая интерьерная 1.1 кг (белый)",
+   "url": "https://catalog.onliner.by/paints/farben/1091010",
+   "price": 10.82,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Alpina Долговечная интерьерная. База 1. 0.9 л (белый)",
+   "url": "https://catalog.onliner.by/paints/alpinapaints/alpidolgovecnaai",
+   "price": 51.65,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  }
+ ],
+ "краска для потолка": [
+  {
+   "name": "Краска Tikkurila Euro White для потолка 2.7 л (белый глубокоматовый)",
+   "url": "https://catalog.onliner.by/paints/tikkurilaoyj/tewforro27whglm",
+   "price": 97.02,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска PERMOLIT PERMOMAX Антибактериальная краска для потолка База 1 1.9л",
+   "url": "https://catalog.onliner.by/paints/permolit/permbakt19",
+   "price": 64.74,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска PERMOLIT PERMOMAX Антибактериальная краска для потолка База 1 5.5л",
+   "url": "https://catalog.onliner.by/paints/permolit/permbakt55",
+   "price": 165.99,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Класс 24 Для потолка 13 кг",
+   "url": "https://catalog.onliner.by/paints/klassprimer/24dlapotolka13kg",
+   "price": 73.02,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска PERMOLIT Супербелая для потолка База 1 1.96л (глубокоматовая)",
+   "url": "https://catalog.onliner.by/paints/permolit/permwh196",
+   "price": 43.2,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска PERMOLIT Супербелая для потолка База 1 5.6л (глубокоматовая)",
+   "url": "https://catalog.onliner.by/paints/permolit/permwh156",
+   "price": 112.9,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска PERMOLIT Супербелая для потолка База 1 11.2л (глубокоматовая)",
+   "url": "https://catalog.onliner.by/paints/permolit/permwh1112",
+   "price": 203.95,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Formula Q8 Для стен и потолка 6.5 кг (белый)",
+   "url": "https://catalog.onliner.by/paints/formulaq8/formdlastenipoto",
+   "price": 43.95,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Formula Q8 Для стен и потолка 13 кг (белый)",
+   "url": "https://catalog.onliner.by/paints/formulaq8/formdlastenipomj",
+   "price": 65.27,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Erica Для стен и потолка акриловая (13 кг)",
+   "url": "https://catalog.onliner.by/paints/ericaltd/ericdlastenipoto",
+   "price": 74.59,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  }
+ ],
+ "кабель ВВГ": [
+  {
+   "name": "Кабель силовой Автопровод ВВГ-П 3x2.5 (N PE)-0.66 (10 м)",
+   "url": "https://catalog.onliner.by/power_cables/avtoprovod/vvgp3x25npe06610",
+   "price": 62.19,
+   "schema": "power_cables",
+   "category": "Силовые кабели и провода"
+  },
+  {
+   "name": "Кабель силовой Автопровод ВВГ-П-нг(А)-LS бухта 2x1.5 (100 м, черный)",
+   "url": "https://catalog.onliner.by/power_cables/avtoprovod/vvgpngalsbuhta2x",
+   "price": 286.57,
+   "schema": "power_cables",
+   "category": "Силовые кабели и провода"
+  },
+  {
+   "name": "Кабель силовой Ecocable ВВГ-П 3х1.5 ок (N, PE)-0.66 (10 м)",
+   "url": "https://catalog.onliner.by/power_cables/ecocable/ecocvvgp3h15oknp",
+   "price": 47.46,
+   "schema": "power_cables",
+   "category": "Силовые кабели и провода"
+  },
+  {
+   "name": "Кабель силовой БелРоскабель ВВГ Пнг(А)-LS 2х1.5",
+   "url": "https://catalog.onliner.by/power_cables/belroskabel/vvgls20012",
+   "price": 3.0,
+   "schema": "power_cables",
+   "category": "Силовые кабели и провода"
+  },
+  {
+   "name": "Кабель силовой БелРоскабель ВВГ Пнг(А)-LS 3х4",
+   "url": "https://catalog.onliner.by/power_cables/belroskabel/vvgls30032",
+   "price": 13.0,
+   "schema": "power_cables",
+   "category": "Силовые кабели и провода"
+  },
+  {
+   "name": "Кабель силовой БелРоскабель ВВГ Пнг(А)-LS 3х6",
+   "url": "https://catalog.onliner.by/power_cables/belroskabel/vvgls30042",
+   "price": 18.0,
+   "schema": "power_cables",
+   "category": "Силовые кабели и провода"
+  },
+  {
+   "name": "Кабель силовой БелРоскабель ВВГ нг(А)-LS 5х2.5",
+   "url": "https://catalog.onliner.by/power_cables/belroskabel/vvgls50022",
+   "price": 14.0,
+   "schema": "power_cables",
+   "category": "Силовые кабели и провода"
+  },
+  {
+   "name": "Кабель силовой Автопровод ВВГ-П 3x1.5 (100 м, черный)",
+   "url": "https://catalog.onliner.by/power_cables/avtoprovod/vvgp3x15100mcern",
+   "price": 371.79,
+   "schema": "power_cables",
+   "category": "Силовые кабели и провода"
+  },
+  {
+   "name": "Кабель силовой Автопровод ВВГ-П 3x1.5 (N, PE)-0.66 (100 м)",
+   "url": "https://catalog.onliner.by/power_cables/avtoprovod/vvgp3x15npe06610",
+   "price": 283.27,
+   "schema": "power_cables",
+   "category": "Силовые кабели и провода"
+  },
+  {
+   "name": "Кабель силовой Автопровод ВВГ-П 3x2.5 (100 м, черный)",
+   "url": "https://catalog.onliner.by/power_cables/avtoprovod/vvgp3x25100mcern",
+   "price": 549.23,
+   "schema": "power_cables",
+   "category": "Силовые кабели и провода"
+  }
+ ],
+ "дверь межкомнатная": [
+  {
+   "name": "Межкомнатная дверь Юркас Stark ST21 ДГ 80x200 (бьянко)",
+   "url": "https://catalog.onliner.by/interiordoor/yurkas/st2180x200byan",
+   "price": 243.27,
+   "schema": "interiordoor",
+   "category": "Межкомнатные двери"
+  },
+  {
+   "name": "Межкомнатная дверь ФанДОК Ф-1 90x200 (белый)",
+   "url": "https://catalog.onliner.by/interiordoor/fandk/f190x200belyj",
+   "price": 380.24,
+   "schema": "interiordoor",
+   "category": "Межкомнатные двери"
+  },
+  {
+   "name": "Межкомнатная дверь Юни Амати 1 60x200 (бьянко, стекло матовое)",
+   "url": "https://catalog.onliner.by/interiordoor/uni/amati160x200bank",
+   "price": 179.94,
+   "schema": "interiordoor",
+   "category": "Межкомнатные двери"
+  },
+  {
+   "name": "Межкомнатная дверь Velldoris Linea 6 70x200 (дуб белый поперечный, лакобель черный)",
+   "url": "https://catalog.onliner.by/interiordoor/velldoris/linea670x200dwlb",
+   "price": 78.18,
+   "schema": "interiordoor",
+   "category": "Межкомнатные двери"
+  },
+  {
+   "name": "Межкомнатная дверь ФанДОК Ф-11 80x200 (жемчужный)",
+   "url": "https://catalog.onliner.by/interiordoor/fandk/f1180x200zemcuzn",
+   "price": 499.19,
+   "schema": "interiordoor",
+   "category": "Межкомнатные двери"
+  },
+  {
+   "name": "Межкомнатная дверь ФанДОК Ф-11 90x200 (жемчужный)",
+   "url": "https://catalog.onliner.by/interiordoor/fandk/f1190x200zemcuko",
+   "price": 516.04,
+   "schema": "interiordoor",
+   "category": "Межкомнатные двери"
+  },
+  {
+   "name": "Межкомнатная дверь Юркас ST4 ПО 80 см (бьянко/матовое)",
+   "url": "https://catalog.onliner.by/interiordoor/yurkas/84k384jtg443",
+   "price": 227.58,
+   "schema": "interiordoor",
+   "category": "Межкомнатные двери"
+  },
+  {
+   "name": "Межкомнатная дверь Юни Амати 1 70x200 (бьянко, стекло матовое)",
+   "url": "https://catalog.onliner.by/interiordoor/uni/amati170x200bank",
+   "price": 179.89,
+   "schema": "interiordoor",
+   "category": "Межкомнатные двери"
+  },
+  {
+   "name": "Межкомнатная дверь Юни Амати 18 80x200 (эшвайт/матовое стекло)",
+   "url": "https://catalog.onliner.by/interiordoor/uni/amati1880200esva",
+   "price": 213.54,
+   "schema": "interiordoor",
+   "category": "Межкомнатные двери"
+  },
+  {
+   "name": "Межкомнатная дверь Atum Pro Х32 80x200 (artic oak)",
+   "url": "https://catalog.onliner.by/interiordoor/tum_pro/atumh3280x200art",
+   "price": 210.59,
+   "schema": "interiordoor",
+   "category": "Межкомнатные двери"
+  }
+ ],
+ "валик малярный": [
+  {
+   "name": "Валик малярный  Decor 888-1240",
+   "url": "https://catalog.onliner.by/household_tools/decortool/deco8881240",
+   "price": 60.0,
+   "schema": "household_tools",
+   "category": "Строительный, слесарный, монтажный инструмент"
+  },
+  {
+   "name": "Валик малярный  Rollingdog Texturall 00283",
+   "url": "https://catalog.onliner.by/household_tools/rollingdog/rd00283",
+   "price": 16.0,
+   "schema": "household_tools",
+   "category": "Строительный, слесарный, монтажный инструмент"
+  },
+  {
+   "name": "Валик малярный  Hardy 0111-184825",
+   "url": "https://catalog.onliner.by/household_tools/hardy/hard0111184825",
+   "price": 31.05,
+   "schema": "household_tools",
+   "category": "Строительный, слесарный, монтажный инструмент"
+  },
+  {
+   "name": "Валик малярный  Hardy 0111-714825",
+   "url": "https://catalog.onliner.by/household_tools/hardy/hard0111714825",
+   "price": 60.8,
+   "schema": "household_tools",
+   "category": "Строительный, слесарный, монтажный инструмент"
+  },
+  {
+   "name": "Валик малярный  Startul ST0204-25R",
+   "url": "https://catalog.onliner.by/household_tools/startul/starst020425r",
+   "price": 14.69,
+   "schema": "household_tools",
+   "category": "Строительный, слесарный, монтажный инструмент"
+  },
+  {
+   "name": "Валик малярный  Startul ST0216-25R",
+   "url": "https://catalog.onliner.by/household_tools/startul/starst021625r",
+   "price": 30.47,
+   "schema": "household_tools",
+   "category": "Строительный, слесарный, монтажный инструмент"
+  },
+  {
+   "name": "Валик малярный  Startul Master ST0244-10",
+   "url": "https://catalog.onliner.by/household_tools/startul/starst024410",
+   "price": 5.09,
+   "schema": "household_tools",
+   "category": "Строительный, слесарный, монтажный инструмент"
+  },
+  {
+   "name": "Валик малярный  Total THRHT042302",
+   "url": "https://catalog.onliner.by/household_tools/totaltools/thrht042302",
+   "price": 10.93,
+   "schema": "household_tools",
+   "category": "Строительный, слесарный, монтажный инструмент"
+  },
+  {
+   "name": "Валик малярный  Total THT81121001",
+   "url": "https://catalog.onliner.by/household_tools/totaltools/tht81121001",
+   "price": 22.98,
+   "schema": "household_tools",
+   "category": "Строительный, слесарный, монтажный инструмент"
+  },
+  {
+   "name": "Валик малярный  Total THT85046",
+   "url": "https://catalog.onliner.by/household_tools/totaltools/tht85046",
+   "price": 4.37,
+   "schema": "household_tools",
+   "category": "Строительный, слесарный, монтажный инструмент"
+  }
+ ],
+ "ковер": [
+  {
+   "name": "Ковер для жилой комнаты Merry Bear Home Decor 200x300см DRY-BL-12",
+   "url": "https://catalog.onliner.by/carpets_home/merrybearhome/merr200x300smdry",
+   "price": 1400.0,
+   "schema": "carpets_home",
+   "category": "Ковры и ковровые дорожки"
+  },
+  {
+   "name": "Ковер для жилой комнаты LAXMI Comfort 102 прямоугольник (2x3, Cream/Cream)",
+   "url": "https://catalog.onliner.by/carpets_home/laxmi/laxmcomfort102v3",
+   "price": 722.0,
+   "schema": "carpets_home",
+   "category": "Ковры и ковровые дорожки"
+  },
+  {
+   "name": "Ковер для жилой комнаты Merinos Valencia Deluxe F014-STAN-CREAM-L.BLUE (2х3)",
+   "url": "https://catalog.onliner.by/carpets_home/merinos/merif014stancrea",
+   "price": 344.7,
+   "schema": "carpets_home",
+   "category": "Ковры и ковровые дорожки"
+  },
+  {
+   "name": "Ковер для жилой комнаты Ikea Bronden 10532927 170x240 см",
+   "url": "https://catalog.onliner.by/carpets_home/ikea/ikea10532927",
+   "price": 1321.49,
+   "schema": "carpets_home",
+   "category": "Ковры и ковровые дорожки"
+  },
+  {
+   "name": "Ковер для жилой комнаты Merry Bear Home Decor 160x230см DRY-BL-12",
+   "url": "https://catalog.onliner.by/carpets_home/merrybearhome/merr160x230smdry",
+   "price": 880.0,
+   "schema": "carpets_home",
+   "category": "Ковры и ковровые дорожки"
+  },
+  {
+   "name": "Ковер для жилой комнаты LAXMI Comfort Plus 244 прямоугольник (2.4x3.4, Cream/Cream)",
+   "url": "https://catalog.onliner.by/carpets_home/laxmi/laxmcomfor04eb0d",
+   "price": 585.0,
+   "schema": "carpets_home",
+   "category": "Ковры и ковровые дорожки"
+  },
+  {
+   "name": "Ковер для жилой комнаты Merry Bear Home Decor 140x200см DRY-BL-12",
+   "url": "https://catalog.onliner.by/carpets_home/merrybearhome/merr140x200smdko",
+   "price": 670.0,
+   "schema": "carpets_home",
+   "category": "Ковры и ковровые дорожки"
+  },
+  {
+   "name": "Ковер для жилой комнаты Ikea Tagspar 90576352 200x300 см",
+   "url": "https://catalog.onliner.by/carpets_home/ikea/ikea90576352",
+   "price": 2593.52,
+   "schema": "carpets_home",
+   "category": "Ковры и ковровые дорожки"
+  },
+  {
+   "name": "Ковер для жилой комнаты Ikea Elljusspar 60541477",
+   "url": "https://catalog.onliner.by/carpets_home/ikea/ikea60541477",
+   "price": 1533.57,
+   "schema": "carpets_home",
+   "category": "Ковры и ковровые дорожки"
+  },
+  {
+   "name": "Ковер для жилой комнаты AksHome Cozy Home PS-71 (200x300)",
+   "url": "https://catalog.onliner.by/carpets_home/sedia/akshcozyhomeps6r",
+   "price": 270.1,
+   "schema": "carpets_home",
+   "category": "Ковры и ковровые дорожки"
+  }
+ ],
+ "ванна": [
+  {
+   "name": "Ванна Универсал Ностальжи 150x70",
+   "url": "https://catalog.onliner.by/bathtub/universal_russia/nostalgy_150_70",
+   "price": 1355.0,
+   "schema": "bathtub",
+   "category": "Ванны"
+  },
+  {
+   "name": "Ванна Roxen Modern 240140-1770 170x70",
+   "url": "https://catalog.onliner.by/bathtub/roxen/2401401770",
+   "price": 929.0,
+   "schema": "bathtub",
+   "category": "Ванны"
+  },
+  {
+   "name": "Ванна Roxen Alfa 240120-1570 150x70",
+   "url": "https://catalog.onliner.by/bathtub/roxen/2401201570",
+   "price": 789.0,
+   "schema": "bathtub",
+   "category": "Ванны"
+  },
+  {
+   "name": "Ванна BLB Universal 170x70 (с ножками)",
+   "url": "https://catalog.onliner.by/bathtub/blb/b70hth00196",
+   "price": 1151.2,
+   "schema": "bathtub",
+   "category": "Ванны"
+  },
+  {
+   "name": "Ванна Cerutti Spa Vettore W CT9345 1700x750x560",
+   "url": "https://catalog.onliner.by/bathtub/cerutti/ct9345",
+   "price": 2812.86,
+   "schema": "bathtub",
+   "category": "Ванны"
+  },
+  {
+   "name": "Ванна Triton Европа 150х70 (с каркасом и экраном)",
+   "url": "https://catalog.onliner.by/bathtub/triton/europa15070ke",
+   "price": 595.0,
+   "schema": "bathtub",
+   "category": "Ванны"
+  },
+  {
+   "name": "Ванна Goldman Classic 170x70 [ZYA-8-7]",
+   "url": "https://catalog.onliner.by/bathtub/goldman/gmzya87",
+   "price": 1430.0,
+   "schema": "bathtub",
+   "category": "Ванны"
+  },
+  {
+   "name": "Ванна Универсал Оптима 170x70",
+   "url": "https://catalog.onliner.by/bathtub/universal_russia/kv153v135",
+   "price": 1301.0,
+   "schema": "bathtub",
+   "category": "Ванны"
+  },
+  {
+   "name": "Ванна Виз Donna Vanna Аула 170x70 (с ножками и шумоизоляцией)",
+   "url": "https://catalog.onliner.by/bathtub/viz/donnavannaaula17",
+   "price": 570.0,
+   "schema": "bathtub",
+   "category": "Ванны"
+  },
+  {
+   "name": "Ванна Lauter Axel 150 21B1150",
+   "url": "https://catalog.onliner.by/bathtub/lauter/lautaxel15021b11",
+   "price": 356.0,
+   "schema": "bathtub",
+   "category": "Ванны"
+  }
+ ],
+ "обои": [
+  {
+   "name": "Обои под покраску БауТекс New York Design из кварцевой нити (12.5м2)",
+   "url": "https://catalog.onliner.by/wallpapers/bautex/newyorkdesignizk",
+   "price": 210.25,
+   "schema": "wallpapers",
+   "category": "Обои"
+  },
+  {
+   "name": "Обои под покраску Neo Vlies MT112302",
+   "url": "https://catalog.onliner.by/wallpapers/neo_vlies/mt112302",
+   "price": 87.78,
+   "schema": "wallpapers",
+   "category": "Обои"
+  },
+  {
+   "name": "Обои под покраску Neo Vlies MT112502",
+   "url": "https://catalog.onliner.by/wallpapers/neo_vlies/mt112502",
+   "price": 100.02,
+   "schema": "wallpapers",
+   "category": "Обои"
+  },
+  {
+   "name": "Аксессуары для кукольного домика Lundby Обои для школы LB-60501500",
+   "url": "https://catalog.onliner.by/dollhouses/lundby/lb60501500",
+   "price": 34.0,
+   "schema": "dollhouses",
+   "category": "Кукольные домики"
+  },
+  {
+   "name": "Аксессуары для кукольного домика Lundby Креативные обои LB-60906000",
+   "url": "https://catalog.onliner.by/dollhouses/lundby/lb60906000",
+   "price": 26.0,
+   "schema": "dollhouses",
+   "category": "Кукольные домики"
+  },
+  {
+   "name": "Декоративная подушка Matex Luxury Обои 14-034 (серебристый/серый)",
+   "url": "https://catalog.onliner.by/pillows/matex/mate14034",
+   "price": 53.24,
+   "schema": "pillows",
+   "category": "Одеяла и подушки"
+  },
+  {
+   "name": "Декоративная подушка Matex Luxury Обои 14-041 (серебристый/черный)",
+   "url": "https://catalog.onliner.by/pillows/matex/mate14041",
+   "price": 53.24,
+   "schema": "pillows",
+   "category": "Одеяла и подушки"
+  },
+  {
+   "name": "Декоративная подушка Matex Luxury Обои 14-058 (золото/черный)",
+   "url": "https://catalog.onliner.by/pillows/matex/mate14058",
+   "price": 53.24,
+   "schema": "pillows",
+   "category": "Одеяла и подушки"
+  },
+  {
+   "name": "Жидкие обои Silk Plaster Art Design I 210",
+   "url": "https://catalog.onliner.by/wallpapers/silk_plaster/silkartdes621606",
+   "price": 54.8,
+   "schema": "wallpapers",
+   "category": "Обои"
+  }
+ ],
+ "плитка": [
+  {
+   "name": "Керамогранит (плитка грес) Керамин Портланд 2 600x600",
+   "url": "https://catalog.onliner.by/tile/keramin/portland2600600",
+   "price": 50.0,
+   "schema": "tile",
+   "category": "Плитка"
+  },
+  {
+   "name": "Керамогранит (плитка грес) Range Ceramic Gres Onyx beige polished 600x1200",
+   "url": "https://catalog.onliner.by/tile/rangeceramic/gresonyxbeigepol",
+   "price": 95.0,
+   "schema": "tile",
+   "category": "Плитка"
+  },
+  {
+   "name": "Керамогранит (плитка грес) Керамин Гранелло 600х600",
+   "url": "https://catalog.onliner.by/tile/keramin/cdb00036539",
+   "price": 65.0,
+   "schema": "tile",
+   "category": "Плитка"
+  },
+  {
+   "name": "Керамогранит (плитка грес) Керамин Респект 5 600x600 (природа)",
+   "url": "https://catalog.onliner.by/tile/keramin/respekt5",
+   "price": 40.0,
+   "schema": "tile",
+   "category": "Плитка"
+  },
+  {
+   "name": "Керамогранит (плитка грес) Керамин Денвер 2 400x400",
+   "url": "https://catalog.onliner.by/tile/keramin/cdb00018789",
+   "price": 35.0,
+   "schema": "tile",
+   "category": "Плитка"
+  },
+  {
+   "name": "Керамогранит (плитка грес) Керамин Монолит-Р 1 600х600",
+   "url": "https://catalog.onliner.by/tile/keramin/cdb00036713",
+   "price": 65.0,
+   "schema": "tile",
+   "category": "Плитка"
+  },
+  {
+   "name": "Керамогранит (плитка грес) Керамин Мультиколор 7 1200x600",
+   "url": "https://catalog.onliner.by/tile/keramin/multikolor71200",
+   "price": 50.0,
+   "schema": "tile",
+   "category": "Плитка"
+  },
+  {
+   "name": "Керамогранит (плитка грес) Netto Gres White Marble Polished 600x600",
+   "url": "https://catalog.onliner.by/tile/netto/c34uvev4v44f",
+   "price": 75.0,
+   "schema": "tile",
+   "category": "Плитка"
+  },
+  {
+   "name": "Керамогранит (плитка грес) Axima Стокгольм 600x600 (серый)",
+   "url": "https://catalog.onliner.by/tile/axima/stokh600g",
+   "price": 40.0,
+   "schema": "tile",
+   "category": "Плитка"
+  },
+  {
+   "name": "Керамогранит (плитка грес) Zerde Ceramics Concrete Light Grey Mat 600x600",
+   "url": "https://catalog.onliner.by/tile/zerdeceramics/zerdconcreteligh",
+   "price": 49.49,
+   "schema": "tile",
+   "category": "Плитка"
+  }
+ ],
+ "стул": [
+  {
+   "name": "Офисный стул Evolution Artist (красный)",
+   "url": "https://catalog.onliner.by/office_chair/evolutionneolink/4812755011745",
+   "price": 655.0,
+   "schema": "office_chair",
+   "category": "Офисные кресла и стулья"
+  },
+  {
+   "name": "Стул Mio Tesoro Джия DC-060KD (темно-серый/черный)",
+   "url": "https://catalog.onliner.by/chair/miotesoro/miotesorogrblack",
+   "price": 99.0,
+   "schema": "chair",
+   "category": "Стулья для кухни и бара"
+  },
+  {
+   "name": "Стул Mio Tesoro Франко (светло-серый/черный)",
+   "url": "https://catalog.onliner.by/chair/miotesoro/miotfrankosvetlo",
+   "price": 184.09,
+   "schema": "chair",
+   "category": "Стулья для кухни и бара"
+  },
+  {
+   "name": "Офисный стул Nowy Styl ISO black C-11 (черный)",
+   "url": "https://catalog.onliner.by/office_chair/newstyle/isoblackc11",
+   "price": 71.0,
+   "schema": "office_chair",
+   "category": "Офисные кресла и стулья"
+  },
+  {
+   "name": "Стул Mio Tesoro Лацио SC-026 (белый)",
+   "url": "https://catalog.onliner.by/chair/miotesoro/sc026blawhi",
+   "price": 139.0,
+   "schema": "chair",
+   "category": "Стулья для кухни и бара"
+  },
+  {
+   "name": "Стул с подлокотниками Mio Tesoro Луна DC-048A (белый/дерево)",
+   "url": "https://catalog.onliner.by/chair/miotesoro/miotlunadc048ako",
+   "price": 164.51,
+   "schema": "chair",
+   "category": "Стулья для кухни и бара"
+  },
+  {
+   "name": "Офисный стул Бюрократ CH-993-Low-V/Black",
+   "url": "https://catalog.onliner.by/office_chair/byurokrat/ch993lowv",
+   "price": 407.23,
+   "schema": "office_chair",
+   "category": "Офисные кресла и стулья"
+  },
+  {
+   "name": "Стул Mio Tesoro Бари SC-001 (черный)",
+   "url": "https://catalog.onliner.by/chair/miotesoro/sc001bl",
+   "price": 44.0,
+   "schema": "chair",
+   "category": "Стулья для кухни и бара"
+  },
+  {
+   "name": "Стул Mio Tesoro Бари SC-001 (белый)",
+   "url": "https://catalog.onliner.by/chair/miotesoro/sc001whi",
+   "price": 43.0,
+   "schema": "chair",
+   "category": "Стулья для кухни и бара"
+  },
+  {
+   "name": "Стул Mio Tesoro Симона DC-125 (белый/золото)",
+   "url": "https://catalog.onliner.by/chair/miotesoro/miotsimonadc12l9",
+   "price": 179.0,
+   "schema": "chair",
+   "category": "Стулья для кухни и бара"
+  }
+ ],
+ "горшок для цветов": [
+  {
+   "name": "Горшок Альтернатива для цветов под срезку М5144 (черный)",
+   "url": "https://catalog.onliner.by/flowerpot/alternat/m5144",
+   "price": 9.8,
+   "schema": "flowerpot",
+   "category": "Кашпо, горшки, опоры для растений"
+  },
+  {
+   "name": "Горшок Альтернатива для цветов под срезку М5350 (белый)",
+   "url": "https://catalog.onliner.by/flowerpot/alternat/m5350ko",
+   "price": 11.25,
+   "schema": "flowerpot",
+   "category": "Кашпо, горшки, опоры для растений"
+  },
+  {
+   "name": "Горшок Альтернатива для цветов под срезку М5352 (белый)",
+   "url": "https://catalog.onliner.by/flowerpot/alternat/m5352",
+   "price": 11.2,
+   "schema": "flowerpot",
+   "category": "Кашпо, горшки, опоры для растений"
+  },
+  {
+   "name": "Горшок Альтернатива для цветов под срезку М6432 (белый)",
+   "url": "https://catalog.onliner.by/flowerpot/alternat/m6432",
+   "price": 10.76,
+   "schema": "flowerpot",
+   "category": "Кашпо, горшки, опоры для растений"
+  },
+  {
+   "name": "Горшок Альтернатива для цветов под срезку М6433 (черный)",
+   "url": "https://catalog.onliner.by/flowerpot/alternat/m6433",
+   "price": 10.76,
+   "schema": "flowerpot",
+   "category": "Кашпо, горшки, опоры для растений"
+  }
+ ],
+ "смеситель": [
+  {
+   "name": "Смеситель A-Five Boreal A5-1944 (сатин)",
+   "url": "https://catalog.onliner.by/faucet/afive/a51944",
+   "price": 319.42,
+   "schema": "faucet",
+   "category": "Смесители"
+  },
+  {
+   "name": "Смеситель A-Five Glacia A5-1814 (черный)",
+   "url": "https://catalog.onliner.by/faucet/afive/a51814",
+   "price": 152.16,
+   "schema": "faucet",
+   "category": "Смесители"
+  },
+  {
+   "name": "Смеситель A-Five Erie A5-1606 (хром)",
+   "url": "https://catalog.onliner.by/faucet/afive/a51606",
+   "price": 179.96,
+   "schema": "faucet",
+   "category": "Смесители"
+  },
+  {
+   "name": "Смеситель A-Five Aurora A5-1701 (хром)",
+   "url": "https://catalog.onliner.by/faucet/afive/a51701",
+   "price": 129.76,
+   "schema": "faucet",
+   "category": "Смесители"
+  },
+  {
+   "name": "Смеситель A-Five Erie A5-1601 (хром)",
+   "url": "https://catalog.onliner.by/faucet/afive/a51601",
+   "price": 149.33,
+   "schema": "faucet",
+   "category": "Смесители"
+  },
+  {
+   "name": "Смеситель A-Five Flint A5-2201 (хром)",
+   "url": "https://catalog.onliner.by/faucet/afive/a52201",
+   "price": 124.52,
+   "schema": "faucet",
+   "category": "Смесители"
+  },
+  {
+   "name": "Смеситель A-Five Cedra A5-2101 (хром)",
+   "url": "https://catalog.onliner.by/faucet/afive/a52101",
+   "price": 140.99,
+   "schema": "faucet",
+   "category": "Смесители"
+  },
+  {
+   "name": "Смеситель A-Five Rocca A5-2031 (золотистый)",
+   "url": "https://catalog.onliner.by/faucet/afive/a52031",
+   "price": 161.22,
+   "schema": "faucet",
+   "category": "Смесители"
+  },
+  {
+   "name": "Смеситель Ledeme H13 L2213",
+   "url": "https://catalog.onliner.by/faucet/ledeme/ledeme13_l2213",
+   "price": 152.91,
+   "schema": "faucet",
+   "category": "Смесители"
+  },
+  {
+   "name": "Смеситель Ledeme L4855A-9 (сатин/серый)",
+   "url": "https://catalog.onliner.by/faucet/ledeme/l4855a9",
+   "price": 259.0,
+   "schema": "faucet",
+   "category": "Смесители"
+  }
+ ],
+ "грунтовка": [
+  {
+   "name": "Полимерная грунтовка ilmax 4120 Грунт Глубокопроникающий 1:1 (10 кг)",
+   "url": "https://catalog.onliner.by/primer/ilmax/4120111110",
+   "price": 41.99,
+   "schema": "primer",
+   "category": "Грунтовки"
+  },
+  {
+   "name": "Полимерная грунтовка ilmax 4100 Грунт готовый (10 кг)",
+   "url": "https://catalog.onliner.by/primer/ilmax/4100gg10",
+   "price": 41.96,
+   "schema": "primer",
+   "category": "Грунтовки"
+  },
+  {
+   "name": "Полимерная грунтовка ilmax 4100 Грунт готовый (5 кг)",
+   "url": "https://catalog.onliner.by/primer/ilmax/4100gg5",
+   "price": 15.99,
+   "schema": "primer",
+   "category": "Грунтовки"
+  },
+  {
+   "name": "Автомобильный грунт Axiom Грунтовка антикоррозионная акриловая 4:1 1л A4178-1",
+   "url": "https://catalog.onliner.by/carpaints/axiom/axa41781",
+   "price": 42.0,
+   "schema": "carpaints",
+   "category": "Автомобильные краски, лаки, эмали, грунтовки"
+  },
+  {
+   "name": "Акриловая грунтовка Ceresit CT 16 5л",
+   "url": "https://catalog.onliner.by/primer/ceresit/ct165l",
+   "price": 43.99,
+   "schema": "primer",
+   "category": "Грунтовки"
+  },
+  {
+   "name": "Акриловая грунтовка Ceresit CT 17 SuperGrunt 2л",
+   "url": "https://catalog.onliner.by/primer/ceresit/ct172supergrunt",
+   "price": 14.99,
+   "schema": "primer",
+   "category": "Грунтовки"
+  },
+  {
+   "name": "Акриловая грунтовка Ceresit CT 17 SuperGrunt 5л",
+   "url": "https://catalog.onliner.by/primer/ceresit/ct172supergrunt3",
+   "price": 34.99,
+   "schema": "primer",
+   "category": "Грунтовки"
+  },
+  {
+   "name": "Акриловая грунтовка Farbitex Фасадная грунтовка глубокого проникновения 10 кг",
+   "url": "https://catalog.onliner.by/primer/farben/fasadnaya100kg",
+   "price": 55.3,
+   "schema": "primer",
+   "category": "Грунтовки"
+  },
+  {
+   "name": "Акриловая грунтовка Тайфун Мастер Концентрат №104 (1 кг)",
+   "url": "https://catalog.onliner.by/primer/taifun/masterkonce1",
+   "price": 12.49,
+   "schema": "primer",
+   "category": "Грунтовки"
+  },
+  {
+   "name": "Акриловая грунтовка Тайфун Мастер №102 5 кг",
+   "url": "https://catalog.onliner.by/primer/taifun/taifmaster105",
+   "price": 23.99,
+   "schema": "primer",
+   "category": "Грунтовки"
+  }
+ ],
+ "холодильник": [
+  {
+   "name": "Холодильник LG GA-B509CLSL",
+   "url": "https://catalog.onliner.by/refrigerator/lg/gab509clsl",
+   "price": 2029.0,
+   "schema": "refrigerator",
+   "category": "Холодильники"
+  },
+  {
+   "name": "Четырёхдверный холодильник Xiaomi Refrigerator Cross Door 451L LTP4615ERU (евровилка)",
+   "url": "https://catalog.onliner.by/refrigerator/xiaomi/mrc50essmpaeu",
+   "price": 3650.0,
+   "schema": "refrigerator",
+   "category": "Холодильники"
+  },
+  {
+   "name": "Холодильник ATLANT ХМ-4208-000",
+   "url": "https://catalog.onliner.by/refrigerator/atlant/hm4208",
+   "price": 909.0,
+   "schema": "refrigerator",
+   "category": "Холодильники"
+  },
+  {
+   "name": "Холодильник side by side Xiaomi Mijia Refrigerator Side-by-Side 603L Silver MRS62ESSMPAKZ (евровилка)",
+   "url": "https://catalog.onliner.by/refrigerator/xiaomi/ltp4629kz",
+   "price": 4311.55,
+   "schema": "refrigerator",
+   "category": "Холодильники"
+  },
+  {
+   "name": "Холодильник Hyundai HBR 1941",
+   "url": "https://catalog.onliner.by/refrigerator/hyundai/hbr1941",
+   "price": 2049.0,
+   "schema": "refrigerator",
+   "category": "Холодильники"
+  },
+  {
+   "name": "Холодильник LG GA-B509CQSL",
+   "url": "https://catalog.onliner.by/refrigerator/lg/gab509cqsl",
+   "price": 1979.0,
+   "schema": "refrigerator",
+   "category": "Холодильники"
+  },
+  {
+   "name": "Холодильник LG GA-B419SLGL",
+   "url": "https://catalog.onliner.by/refrigerator/lg/gab419slgl",
+   "price": 1799.0,
+   "schema": "refrigerator",
+   "category": "Холодильники"
+  },
+  {
+   "name": "Холодильник ATLANT ХМ-4319-101",
+   "url": "https://catalog.onliner.by/refrigerator/atlant/xm4319101",
+   "price": 1389.0,
+   "schema": "refrigerator",
+   "category": "Холодильники"
+  },
+  {
+   "name": "Холодильник LG DoorCоoling+ GC-B509QG9M",
+   "url": "https://catalog.onliner.by/refrigerator/lg/gcb509qg9m",
+   "price": 3399.0,
+   "schema": "refrigerator",
+   "category": "Холодильники"
+  },
+  {
+   "name": "Холодильник Whirlpool WHC20 T352",
+   "url": "https://catalog.onliner.by/refrigerator/whirlpool/whc20t352",
+   "price": 2739.0,
+   "schema": "refrigerator",
+   "category": "Холодильники"
+  }
+ ],
+ "люстра": [
+  {
+   "name": "Подвесная люстра In Home Estetika Ring-140RC-3GL 4690612062488",
+   "url": "https://catalog.onliner.by/luster/inhome/inho469061206248",
+   "price": 168.14,
+   "schema": "luster",
+   "category": "Светильники, люстры, бра, споты"
+  },
+  {
+   "name": "Подвесная люстра ImperiumLoft Glatt-Wood01 337333-26",
+   "url": "https://catalog.onliner.by/luster/imperiumloft/impe33733326",
+   "price": 928.11,
+   "schema": "luster",
+   "category": "Светильники, люстры, бра, споты"
+  },
+  {
+   "name": "Припотолочная люстра In Home Aris-B 120Вт 230В 3000-6500K 8400Лм 590х590х130мм c пультом ДУ 4690612035437",
+   "url": "https://catalog.onliner.by/luster/inhome/4690612035437",
+   "price": 275.2,
+   "schema": "luster",
+   "category": "Светильники, люстры, бра, споты"
+  },
+  {
+   "name": "Припотолочная люстра Apeyron 18-146",
+   "url": "https://catalog.onliner.by/luster/apeyronel/apey18146",
+   "price": 51.18,
+   "schema": "luster",
+   "category": "Светильники, люстры, бра, споты"
+  },
+  {
+   "name": "Припотолочная люстра Citilux Trio CL215B251E (черный)",
+   "url": "https://catalog.onliner.by/luster/citilux/citicl215b251e",
+   "price": 424.19,
+   "schema": "luster",
+   "category": "Светильники, люстры, бра, споты"
+  },
+  {
+   "name": "Припотолочная люстра Ambrella light Smart Orbital FZ2001 WH (белый)",
+   "url": "https://catalog.onliner.by/luster/ambrellalight/ambrfz2001wh",
+   "price": 133.72,
+   "schema": "luster",
+   "category": "Светильники, люстры, бра, споты"
+  },
+  {
+   "name": "Припотолочная люстра In Home Elegant Sansa-w 4690612035383",
+   "url": "https://catalog.onliner.by/luster/inhome/inho469061203538",
+   "price": 187.0,
+   "schema": "luster",
+   "category": "Светильники, люстры, бра, споты"
+  },
+  {
+   "name": "Люстра средней высоты Ambrella light Comfort FL66422 WH/GD (белый/золото)",
+   "url": "https://catalog.onliner.by/luster/ambrellalight/ambrfl66422ko",
+   "price": 91.17,
+   "schema": "luster",
+   "category": "Светильники, люстры, бра, споты"
+  },
+  {
+   "name": "Люстра средней высоты Yeelight Arowana Chandelier C2103 YLDL030 (6 плафонов)",
+   "url": "https://catalog.onliner.by/luster/yeelight/yldl030",
+   "price": 833.23,
+   "schema": "luster",
+   "category": "Светильники, люстры, бра, споты"
+  },
+  {
+   "name": "Люстра средней высоты Aitin Pro НПБ 02-8x40-105 07432/8 (хром)",
+   "url": "https://catalog.onliner.by/luster/aitinpro/aiti074328",
+   "price": 395.11,
+   "schema": "luster",
+   "category": "Светильники, люстры, бра, споты"
+  }
+ ],
+ "комод": [
+  {
+   "name": "Комод Mio Tesoro Сага 4+4 ящика 2.08.02.270.1 (белый)",
+   "url": "https://catalog.onliner.by/dresser/miotesoro/miot208022701",
+   "price": 901.0,
+   "schema": "dresser",
+   "category": "Комоды, тумбы"
+  },
+  {
+   "name": "Комод NN мебель Эккервуд 4 ящика (белый EW/белый матовый МР)",
+   "url": "https://catalog.onliner.by/dresser/nnmebel/nnekkervud4asika",
+   "price": 156.47,
+   "schema": "dresser",
+   "category": "Комоды, тумбы"
+  },
+  {
+   "name": "Комод Mio Tesoro Сириус 4 ящика 2.02.02.060.1 (белый)",
+   "url": "https://catalog.onliner.by/dresser/miotesoro/202020601",
+   "price": 281.38,
+   "schema": "dresser",
+   "category": "Комоды, тумбы"
+  },
+  {
+   "name": "Комод Mio Tesoro КМ 4 (графит серый)",
+   "url": "https://catalog.onliner.by/dresser/miotesoro/km4gr",
+   "price": 153.0,
+   "schema": "dresser",
+   "category": "Комоды, тумбы"
+  },
+  {
+   "name": "Комод Mio Tesoro Кастор 6 ящиков 2.03.02.080.4 (серый)",
+   "url": "https://catalog.onliner.by/dresser/miotesoro/miot203020804",
+   "price": 271.89,
+   "schema": "dresser",
+   "category": "Комоды, тумбы"
+  },
+  {
+   "name": "Комод Mio Tesoro Ингар 5 (белый)",
+   "url": "https://catalog.onliner.by/dresser/miotesoro/mioingar5wh",
+   "price": 189.74,
+   "schema": "dresser",
+   "category": "Комоды, тумбы"
+  },
+  {
+   "name": "Комод Black Red White Parma KOM3S (кашемир)",
+   "url": "https://catalog.onliner.by/dresser/blackredwhite/blacparmakom3ska",
+   "price": 193.59,
+   "schema": "dresser",
+   "category": "Комоды, тумбы"
+  },
+  {
+   "name": "Комод Mio Tesoro Сага 4+4 2.08.02.270.6 (темно-бирюзовый)",
+   "url": "https://catalog.onliner.by/dresser/miotesoro/miot208022706",
+   "price": 863.0,
+   "schema": "dresser",
+   "category": "Комоды, тумбы"
+  },
+  {
+   "name": "Комод Mio Tesoro КМ 32 К (белый EW)",
+   "url": "https://catalog.onliner.by/dresser/miotesoro/miotkm32kbelyjew",
+   "price": 229.0,
+   "schema": "dresser",
+   "category": "Комоды, тумбы"
+  },
+  {
+   "name": "Детский комод Атон Мебель Odin (белый)",
+   "url": "https://catalog.onliner.by/babydresser/antonmebel/odinwhite",
+   "price": 362.0,
+   "schema": "babydresser",
+   "category": "Детские комоды"
+  }
+ ],
+ "плинтус": [
+  {
+   "name": "Плинтус Decor-Dizayn DD47",
+   "url": "https://catalog.onliner.by/wall_panels/decordizayn/decodd47",
+   "price": 32.4,
+   "schema": "wall_panels",
+   "category": "Стеновые панели"
+  },
+  {
+   "name": "Плинтус Decor-Dizayn DD31",
+   "url": "https://catalog.onliner.by/wall_panels/decordizayn/decodd31",
+   "price": 50.76,
+   "schema": "wall_panels",
+   "category": "Стеновые панели"
+  },
+  {
+   "name": "Плинтус Decor-Dizayn DD18",
+   "url": "https://catalog.onliner.by/wall_panels/decordizayn/decodd18",
+   "price": 19.56,
+   "schema": "wall_panels",
+   "category": "Стеновые панели"
+  },
+  {
+   "name": "Плинтус Decor-Dizayn DD700",
+   "url": "https://catalog.onliner.by/wall_panels/decordizayn/decodd700",
+   "price": 52.92,
+   "schema": "wall_panels",
+   "category": "Стеновые панели"
+  },
+  {
+   "name": "Плинтус Decor-Dizayn DD708",
+   "url": "https://catalog.onliner.by/wall_panels/decordizayn/decodd708",
+   "price": 29.88,
+   "schema": "wall_panels",
+   "category": "Стеновые панели"
+  },
+  {
+   "name": "Плинтус Decor-Dizayn DD105",
+   "url": "https://catalog.onliner.by/wall_panels/decordizayn/decodd105",
+   "price": 33.0,
+   "schema": "wall_panels",
+   "category": "Стеновые панели"
+  },
+  {
+   "name": "Плинтус Decor-Dizayn DD706",
+   "url": "https://catalog.onliner.by/wall_panels/decordizayn/decodd706",
+   "price": 25.56,
+   "schema": "wall_panels",
+   "category": "Стеновые панели"
+  },
+  {
+   "name": "Плинтус Decor-Dizayn DD004",
+   "url": "https://catalog.onliner.by/wall_panels/decordizayn/decodd004",
+   "price": 40.32,
+   "schema": "wall_panels",
+   "category": "Стеновые панели"
+  },
+  {
+   "name": "Плинтус Decor-Dizayn DD48",
+   "url": "https://catalog.onliner.by/wall_panels/decordizayn/decodd48",
+   "price": 27.27,
+   "schema": "wall_panels",
+   "category": "Стеновые панели"
+  },
+  {
+   "name": "Плинтус Decor-Dizayn DD125",
+   "url": "https://catalog.onliner.by/wall_panels/decordizayn/decodd125",
+   "price": 22.2,
+   "schema": "wall_panels",
+   "category": "Стеновые панели"
+  }
+ ],
+ "унитаз": [
+  {
+   "name": "Унитаз напольный Roxen Urban Tornado 600190-01",
+   "url": "https://catalog.onliner.by/wcpan/roxen/60019001",
+   "price": 499.0,
+   "schema": "wcpan",
+   "category": "Унитазы"
+  },
+  {
+   "name": "Унитаз приставной Roxen Smart Turbo 670300-02",
+   "url": "https://catalog.onliner.by/wcpan/roxen/67030002",
+   "price": 1599.0,
+   "schema": "wcpan",
+   "category": "Унитазы"
+  },
+  {
+   "name": "Унитаз подвесной Roxen Antares Tornado 530205-01",
+   "url": "https://catalog.onliner.by/wcpan/roxen/roxe53020501",
+   "price": 449.0,
+   "schema": "wcpan",
+   "category": "Унитазы"
+  },
+  {
+   "name": "Унитаз подвесной Roxen Antares Tornado в комплекте с инсталляцией StounFix Dual Fresh 6 в 1 968322 (кнопка: хром матовый)",
+   "url": "https://catalog.onliner.by/wcpan/roxen/roxe968322",
+   "price": 835.3,
+   "schema": "wcpan",
+   "category": "Унитазы"
+  },
+  {
+   "name": "Унитаз напольный Roxen Antares Tornado Rimless Soft Close 600185-01",
+   "url": "https://catalog.onliner.by/wcpan/roxen/roxe60018501",
+   "price": 686.5,
+   "schema": "wcpan",
+   "category": "Унитазы"
+  },
+  {
+   "name": "Унитаз подвесной Roxen Vortex 530160-01 Rimless Soft Close",
+   "url": "https://catalog.onliner.by/wcpan/roxen/roxe53016001",
+   "price": 535.22,
+   "schema": "wcpan",
+   "category": "Унитазы"
+  },
+  {
+   "name": "Унитаз напольный Saniteco KW-79142",
+   "url": "https://catalog.onliner.by/wcpan/saniteco/kw79142",
+   "price": 383.21,
+   "schema": "wcpan",
+   "category": "Унитазы"
+  },
+  {
+   "name": "Унитаз подвесной Roxen Antares Tornado Long 530205-01-L",
+   "url": "https://catalog.onliner.by/wcpan/roxen/53020501l",
+   "price": 499.0,
+   "schema": "wcpan",
+   "category": "Унитазы"
+  },
+  {
+   "name": "Унитаз напольный Roxen Wailet Tornado Rimless Soft Close 600175-01",
+   "url": "https://catalog.onliner.by/wcpan/roxen/roxe60017501",
+   "price": 648.0,
+   "schema": "wcpan",
+   "category": "Унитазы"
+  },
+  {
+   "name": "Унитаз подвесной Ideal Standard Tesi AquaBlade T007901 (без сиденья)",
+   "url": "https://catalog.onliner.by/wcpan/idealstandard/t007901",
+   "price": 939.0,
+   "schema": "wcpan",
+   "category": "Унитазы"
+  }
+ ],
+ "раковина": [
+  {
+   "name": "Умывальник Roca Berna 56x42 (327871001)",
+   "url": "https://catalog.onliner.by/washbasin/roca/327871001",
+   "price": 552.6,
+   "schema": "washbasin",
+   "category": "Умывальники"
+  },
+  {
+   "name": "Умывальник Roxen Donna 60-60 300156060",
+   "url": "https://catalog.onliner.by/washbasin/roxen/roxe300156060",
+   "price": 399.0,
+   "schema": "washbasin",
+   "category": "Умывальники"
+  },
+  {
+   "name": "Умывальник Duravit D-Code 52.5x32 (0338490000)",
+   "url": "https://catalog.onliner.by/washbasin/duravit/0338490000",
+   "price": 617.1,
+   "schema": "washbasin",
+   "category": "Умывальники"
+  },
+  {
+   "name": "Умывальник Kirovit Престиж 60",
+   "url": "https://catalog.onliner.by/washbasin/kirovit/prestige60",
+   "price": 215.01,
+   "schema": "washbasin",
+   "category": "Умывальники"
+  },
+  {
+   "name": "Умывальник Roxen Faber 120R 30010120R-W",
+   "url": "https://catalog.onliner.by/washbasin/roxen/roxe30010120rw",
+   "price": 440.0,
+   "schema": "washbasin",
+   "category": "Умывальники"
+  },
+  {
+   "name": "Умывальник Roxen Mila 90 3001190",
+   "url": "https://catalog.onliner.by/washbasin/roxen/roxe3001190",
+   "price": 340.0,
+   "schema": "washbasin",
+   "category": "Умывальники"
+  },
+  {
+   "name": "Умывальник Saniteco KW-1600 (белый)",
+   "url": "https://catalog.onliner.by/washbasin/saniteco/sanikw1600belyj",
+   "price": 150.0,
+   "schema": "washbasin",
+   "category": "Умывальники"
+  },
+  {
+   "name": "Умывальник Roxen Mila 60 3001160",
+   "url": "https://catalog.onliner.by/washbasin/roxen/roxe3001160",
+   "price": 269.0,
+   "schema": "washbasin",
+   "category": "Умывальники"
+  },
+  {
+   "name": "Умывальник CeraStyle Elite VB032H82U00",
+   "url": "https://catalog.onliner.by/washbasin/cerastyle/vb032h82u00",
+   "price": 287.2,
+   "schema": "washbasin",
+   "category": "Умывальники"
+  },
+  {
+   "name": "Умывальник Roxen Sims 570145",
+   "url": "https://catalog.onliner.by/washbasin/roxen/roxe570145",
+   "price": 229.0,
+   "schema": "washbasin",
+   "category": "Умывальники"
+  }
+ ],
+ "шкаф распашной": [
+  {
+   "name": "Шкаф распашной Mio Tesoro Мельбурн 4DG3S (белый)",
+   "url": "https://catalog.onliner.by/wardrobes/miotesoro/miotmelburn4dg3s",
+   "price": 929.84,
+   "schema": "wardrobes",
+   "category": "Шкафы"
+  },
+  {
+   "name": "Шкаф распашной Стендмебель Мурана ШК 04 4-х створчатый (графит серый/дуб крафт табачный)",
+   "url": "https://catalog.onliner.by/wardrobes/stendmebel/muranask044hstvo",
+   "price": 740.4,
+   "schema": "wardrobes",
+   "category": "Шкафы"
+  },
+  {
+   "name": "Шкаф распашной Mio Tesoro К \"ШК 5\" 00-00111101 (белый текстурный, 1600)",
+   "url": "https://catalog.onliner.by/wardrobes/miotesoro/0000111101",
+   "price": 621.0,
+   "schema": "wardrobes",
+   "category": "Шкафы"
+  },
+  {
+   "name": "Шкаф распашной ДСВ Мори МШ 900.1/2",
+   "url": "https://catalog.onliner.by/wardrobes/dsvmeb/morims90012",
+   "price": 329.0,
+   "schema": "wardrobes",
+   "category": "Шкафы"
+  },
+  {
+   "name": "Шкаф распашной Mio Tesoro Мельбурн 3DG3S (кашемир)",
+   "url": "https://catalog.onliner.by/wardrobes/miotesoro/miotmelburn3dgko",
+   "price": 742.09,
+   "schema": "wardrobes",
+   "category": "Шкафы"
+  },
+  {
+   "name": "Шкаф распашной Black Red White SZF4D/S (персидский жемчуг)",
+   "url": "https://catalog.onliner.by/wardrobes/blackredwhite/blacszf4dspersid",
+   "price": 1369.3,
+   "schema": "wardrobes",
+   "category": "Шкафы"
+  },
+  {
+   "name": "Шкаф распашной Mio Tesoro Мельбурн 2DG3S (кашемир)",
+   "url": "https://catalog.onliner.by/wardrobes/miotesoro/miotmelburn2dgko",
+   "price": 482.0,
+   "schema": "wardrobes",
+   "category": "Шкафы"
+  },
+  {
+   "name": "Шкаф распашной Mio Tesoro Мельбурн 4DG3S (кашемир)",
+   "url": "https://catalog.onliner.by/wardrobes/miotesoro/miotmelburn4dgko",
+   "price": 929.84,
+   "schema": "wardrobes",
+   "category": "Шкафы"
+  },
+  {
+   "name": "Шкаф распашной Anrex Lima 4DG (персидский жемчуг/мадура)",
+   "url": "https://catalog.onliner.by/wardrobes/anrex/anrelima4dgpersi",
+   "price": 868.0,
+   "schema": "wardrobes",
+   "category": "Шкафы"
+  },
+  {
+   "name": "Шкаф распашной MyStar Вирджиния 100.1820 (таксус/графит)",
+   "url": "https://catalog.onliner.by/wardrobes/mystar/mystvirdzi320e0a",
+   "price": 712.4,
+   "schema": "wardrobes",
+   "category": "Шкафы"
+  }
+ ],
+ "журнальный столик": [
+  {
+   "name": "Журнальный столик Калифорния мебель Маэстро СЖ-02 (орех)",
+   "url": "https://catalog.onliner.by/coffee_table/califmeb/sj02or",
+   "price": 444.63,
+   "schema": "coffee_table",
+   "category": "Журнальные столики и столы-трансформеры"
+  },
+  {
+   "name": "Журнальный столик Girko Workshop Barrel (красный)",
+   "url": "https://catalog.onliner.by/coffee_table/girkoworkshop/girkstolikbarrl9",
+   "price": 340.0,
+   "schema": "coffee_table",
+   "category": "Журнальные столики и столы-трансформеры"
+  },
+  {
+   "name": "Журнальный столик Мебель-класс Барселона МК 700.06 (венге)",
+   "url": "https://catalog.onliner.by/coffee_table/mebelklass/mk70006",
+   "price": 127.88,
+   "schema": "coffee_table",
+   "category": "Журнальные столики и столы-трансформеры"
+  },
+  {
+   "name": "Журнальный столик Halmar Angelina (натуральный/черный)",
+   "url": "https://catalog.onliner.by/coffee_table/halmar/halmvchangelinal",
+   "price": 489.0,
+   "schema": "coffee_table",
+   "category": "Журнальные столики и столы-трансформеры"
+  },
+  {
+   "name": "Журнальный столик Halmar Fatima (белый мрамор/черный)",
+   "url": "https://catalog.onliner.by/coffee_table/halmar/halmvchfatimalaw",
+   "price": 388.0,
+   "schema": "coffee_table",
+   "category": "Журнальные столики и столы-трансформеры"
+  },
+  {
+   "name": "Журнальный столик Ikea Лакк 904.499.05 (белый)",
+   "url": "https://catalog.onliner.by/coffee_table/ikea/90449905",
+   "price": 263.43,
+   "schema": "coffee_table",
+   "category": "Журнальные столики и столы-трансформеры"
+  },
+  {
+   "name": "Журнальный столик Halmar Fatima 2 стола (белый мрамор/золотой)",
+   "url": "https://catalog.onliner.by/coffee_table/halmar/vchfatimalawbial",
+   "price": 388.0,
+   "schema": "coffee_table",
+   "category": "Журнальные столики и столы-трансформеры"
+  },
+  {
+   "name": "Журнальный столик Antonoff style 81х50х45 (дуб/черный)",
+   "url": "https://catalog.onliner.by/coffee_table/antonoffstyle/anto81h50h45dubc",
+   "price": 370.0,
+   "schema": "coffee_table",
+   "category": "Журнальные столики и столы-трансформеры"
+  },
+  {
+   "name": "Журнальный столик Артём-Мебель Авеню СН-126.06 (дуб крафт табачный)",
+   "url": "https://catalog.onliner.by/coffee_table/artemmebel/12606kraft",
+   "price": 109.2,
+   "schema": "coffee_table",
+   "category": "Журнальные столики и столы-трансформеры"
+  },
+  {
+   "name": "Журнальный столик Ikea Лакк 401.042.94",
+   "url": "https://catalog.onliner.by/coffee_table/ikea/40104294lakk",
+   "price": 263.43,
+   "schema": "coffee_table",
+   "category": "Журнальные столики и столы-трансформеры"
+  }
+ ],
+ "кухонный стол": [
+  {
+   "name": "Кухонный стол Soma Rocky (белый/черный) 4815503011530",
+   "url": "https://catalog.onliner.by/kitchen_table/soma/4815503011530",
+   "price": 157.0,
+   "schema": "kitchen_table",
+   "category": "Кухонные столы и обеденные группы"
+  },
+  {
+   "name": "Кухонный стол ВВР Элип (дуб крафт золотой/черный профиль, ЛДСП)",
+   "url": "https://catalog.onliner.by/kitchen_table/bbp/st87605",
+   "price": 325.0,
+   "schema": "kitchen_table",
+   "category": "Кухонные столы и обеденные группы"
+  },
+  {
+   "name": "Кухонный стол Аврора Торонто 140-171.5x80 (камень белый Greys white/Ель умбра)",
+   "url": "https://catalog.onliner.by/kitchen_table/auroradmitr/tor1401715x80gre",
+   "price": 1327.27,
+   "schema": "kitchen_table",
+   "category": "Кухонные столы и обеденные группы"
+  },
+  {
+   "name": "Кухонный стол Мамадома Tirk radial-110 раздвижной 110-142х70 (дуб веллингтон/черный)",
+   "url": "https://catalog.onliner.by/kitchen_table/mamadoma/tirkradial110raz",
+   "price": 498.5,
+   "schema": "kitchen_table",
+   "category": "Кухонные столы и обеденные группы"
+  },
+  {
+   "name": "Кухонный стол Мамадома Borg-120 раздвижной 120-160х80 (дуб веллингтон/черный)",
+   "url": "https://catalog.onliner.by/kitchen_table/mamadoma/borg120razdvizn0",
+   "price": 660.2,
+   "schema": "kitchen_table",
+   "category": "Кухонные столы и обеденные группы"
+  },
+  {
+   "name": "Кухонный стол TetChair Соната Люкс раздвижной (антик/графит)",
+   "url": "https://catalog.onliner.by/kitchen_table/tetchair/tetcsonataluksko",
+   "price": 852.58,
+   "schema": "kitchen_table",
+   "category": "Кухонные столы и обеденные группы"
+  },
+  {
+   "name": "Кухонный стол NN мебель СО-1 (белый)",
+   "url": "https://catalog.onliner.by/kitchen_table/nnmebel/so1wh",
+   "price": 142.0,
+   "schema": "kitchen_table",
+   "category": "Кухонные столы и обеденные группы"
+  },
+  {
+   "name": "Кухонный стол Макс Стайл СтО1100-600 (оникс)",
+   "url": "https://catalog.onliner.by/kitchen_table/maxstyle/1100600on",
+   "price": 175.96,
+   "schema": "kitchen_table",
+   "category": "Кухонные столы и обеденные группы"
+  },
+  {
+   "name": "Кухонный стол Аврора Нотр Дам Moderne 140-180x850 (камень серый Greys Grey/черный матовый)",
+   "url": "https://catalog.onliner.by/kitchen_table/auroradmitr/14001800x850grb",
+   "price": 2204.2,
+   "schema": "kitchen_table",
+   "category": "Кухонные столы и обеденные группы"
+  },
+  {
+   "name": "Кухонный стол ВВР Орион раздвижной (дуб кера/черный, пластик)",
+   "url": "https://catalog.onliner.by/kitchen_table/bbp/st92159",
+   "price": 636.0,
+   "schema": "kitchen_table",
+   "category": "Кухонные столы и обеденные группы"
+  }
+ ],
+ "шкаф-купе": [
+  {
+   "name": "Шкаф-купе Стендмебель Евро (дуб белфорт/венге)",
+   "url": "https://catalog.onliner.by/wardrobes/stendmebel/evrodbelven",
+   "price": 411.0,
+   "schema": "wardrobes",
+   "category": "Шкафы"
+  },
+  {
+   "name": "Шкаф-купе Евва 176 VG.05 АЭП ШК.3 03 (венге/зеркало/венге глянец)",
+   "url": "https://catalog.onliner.by/wardrobes/evva/176vg05aepsk303v",
+   "price": 1503.48,
+   "schema": "wardrobes",
+   "category": "Шкафы"
+  },
+  {
+   "name": "Шкаф-купе КМК Мебель Лондон 0467.20 (оникс/бетон пайн светлый)",
+   "url": "https://catalog.onliner.by/wardrobes/mebelkmk/london046720onik",
+   "price": 1568.0,
+   "schema": "wardrobes",
+   "category": "Шкафы"
+  },
+  {
+   "name": "Шкаф-купе Стендмебель Евро (ясень анкор светлый)",
+   "url": "https://catalog.onliner.by/wardrobes/stendmebel/evroasenankorsve",
+   "price": 399.0,
+   "schema": "wardrobes",
+   "category": "Шкафы"
+  },
+  {
+   "name": "Шкаф-купе Mio Tesoro Макс 100x58x233 2.06.07.250.1 (белый)",
+   "url": "https://catalog.onliner.by/wardrobes/miotesoro/miot206072501",
+   "price": 335.45,
+   "schema": "wardrobes",
+   "category": "Шкафы"
+  },
+  {
+   "name": "Шкаф-купе Рэйгрупп Bromo VVH3 03 РГ-07.03 B 237 VVH 237.5 (дуб велингтон/черный)",
+   "url": "https://catalog.onliner.by/wardrobes/mray/0703b237vvh2375",
+   "price": 1783.0,
+   "schema": "wardrobes",
+   "category": "Шкафы"
+  },
+  {
+   "name": "Шкаф-купе Рэйгрупп Bromo VVH3 03 РГ-08.03 B 207 VVH 207.5 (дуб велингтон/черный)",
+   "url": "https://catalog.onliner.by/wardrobes/mray/0803b207vvh2075",
+   "price": 1595.24,
+   "schema": "wardrobes",
+   "category": "Шкафы"
+  },
+  {
+   "name": "Шкаф-купе Рэйгрупп 120450 VVX Elgon РГ-06.03 (венге/хром)",
+   "url": "https://catalog.onliner.by/wardrobes/mray/120450vvxelgonko",
+   "price": 1003.0,
+   "schema": "wardrobes",
+   "category": "Шкафы"
+  },
+  {
+   "name": "Шкаф-купе Рэйгрупп 138450 YSX Elgon РГ-05.03 (ясень снежный/сосна натуральная/хром)",
+   "url": "https://catalog.onliner.by/wardrobes/mray/138450ysxelgono5",
+   "price": 1046.0,
+   "schema": "wardrobes",
+   "category": "Шкафы"
+  },
+  {
+   "name": "Шкаф-купе Рэйгрупп 138450 YYX Elgon РГ-05.03 (ясень снежный/ясень снежный/хром)",
+   "url": "https://catalog.onliner.by/wardrobes/mray/138450yyxelgonko",
+   "price": 1067.0,
+   "schema": "wardrobes",
+   "category": "Шкафы"
+  }
+ ],
+ "тумба под телевизор": [
+  {
+   "name": "Тумба Gutta Под телевизор 56x111x34 (эвок/черный)",
+   "url": "https://catalog.onliner.by/dresser/gutta/guttpodtelevizor",
+   "price": 286.0,
+   "schema": "dresser",
+   "category": "Комоды, тумбы"
+  },
+  {
+   "name": "Тумба Gutta Под телевизор 56x111x34 три полки GT56111343P2 (патина/черный)",
+   "url": "https://catalog.onliner.by/dresser/gutta/guttpodtelevizl9",
+   "price": 283.0,
+   "schema": "dresser",
+   "category": "Комоды, тумбы"
+  },
+  {
+   "name": "Тумба Anrex Kaylas 2S-1 (дуб наварра/эко джелато)",
+   "url": "https://catalog.onliner.by/dresser/anrex/anrekaylas2s1dub",
+   "price": 153.0,
+   "schema": "dresser",
+   "category": "Комоды, тумбы"
+  },
+  {
+   "name": "Тумба Black Red White York KOM4D (орех селект темный/эвкалипт испанский)",
+   "url": "https://catalog.onliner.by/dresser/blackredwhite/blacyorkkom4dore",
+   "price": 373.82,
+   "schema": "dresser",
+   "category": "Комоды, тумбы"
+  },
+  {
+   "name": "Тумба Anrex Tiffany RTV 1D2SN (белый)",
+   "url": "https://catalog.onliner.by/dresser/anrex/tiffanyrtv1d2sn",
+   "price": 435.0,
+   "schema": "dresser",
+   "category": "Комоды, тумбы"
+  },
+  {
+   "name": "Тумба Mio Tesoro Байкал для телевидеоаппаратуры (дуб золотистый/белый матовый)",
+   "url": "https://catalog.onliner.by/dresser/miotesoro/miotbajkaldzm",
+   "price": 244.0,
+   "schema": "dresser",
+   "category": "Комоды, тумбы"
+  },
+  {
+   "name": "Тумба Mio Tesoro Денвер ТВ (белый)",
+   "url": "https://catalog.onliner.by/dresser/miotesoro/miotdenvertvbely",
+   "price": 268.0,
+   "schema": "dresser",
+   "category": "Комоды, тумбы"
+  },
+  {
+   "name": "Тумба Олмеко Мока ТВ 116.07 ш.2030 (дуб кальяри/белый/ПВХ темно-зеленая/Masa Decor дуб катания)",
+   "url": "https://catalog.onliner.by/dresser/olmeko/mokatv11607s2030",
+   "price": 363.73,
+   "schema": "dresser",
+   "category": "Комоды, тумбы"
+  },
+  {
+   "name": "Тумба Mio Tesoro Luna Loft (дуб золотой крафт/черный)",
+   "url": "https://catalog.onliner.by/dresser/miotesoro/miotlunaloftdubz",
+   "price": 132.0,
+   "schema": "dresser",
+   "category": "Комоды, тумбы"
+  }
+ ],
+ "краска для стен": [
+  {
+   "name": "Краска Класс 24 Для стен и потолков 3 кг)",
+   "url": "https://catalog.onliner.by/paints/klassprimer/24dlastenipotoko",
+   "price": 16.66,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Класс 24 Для стен и потолков 13 кг",
+   "url": "https://catalog.onliner.by/paints/klassprimer/24dlastenipotolk",
+   "price": 67.73,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Лакра Для стен и потолков водно-дисперсионная 6.5 кг (белоснежный)",
+   "url": "https://catalog.onliner.by/paints/lakra/dlastenipotolkko",
+   "price": 41.6,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Эксперт Для стен и потолков 14 кг (белый)",
+   "url": "https://catalog.onliner.by/paints/expertpr/dlastenipotolkl9",
+   "price": 71.3,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Profilux ВД PL-04А акриловая для стен и потолков (14 кг, супербелый)",
+   "url": "https://catalog.onliner.by/paints/profilux/profvdpl04aakril",
+   "price": 72.96,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Profilux ВД PL-04А акриловая для стен и потолков (7 кг, супербелый)",
+   "url": "https://catalog.onliner.by/paints/profilux/profvdpl04aakrko",
+   "price": 44.61,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска VGT Premium для стен и обоев IQ 123 База А 2 л (белый)",
+   "url": "https://catalog.onliner.by/paints/vgt/vgtpremiumdlaste",
+   "price": 87.82,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Formula Q8 Для стен и потолка 6.5 кг (белый)",
+   "url": "https://catalog.onliner.by/paints/formulaq8/formdlastenipoto",
+   "price": 43.95,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Formula Q8 Для стен и потолка 13 кг (белый)",
+   "url": "https://catalog.onliner.by/paints/formulaq8/formdlastenipomj",
+   "price": 65.27,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  },
+  {
+   "name": "Краска Erica Для стен и потолка акриловая (13 кг)",
+   "url": "https://catalog.onliner.by/paints/ericaltd/ericdlastenipoto",
+   "price": 74.59,
+   "schema": "paints",
+   "category": "Краски и эмали"
+  }
+ ],
+ "диван прямой": [
+  {
+   "name": "Диван Nord Star Вискан прямой (Пандора белый)",
+   "url": "https://catalog.onliner.by/divan/divnordstar/viskanpryamojpan",
+   "price": 2280.0,
+   "schema": "divan",
+   "category": "Диваны"
+  },
+  {
+   "name": "Диван Nord Star Вискан прямой (Модел серый)",
+   "url": "https://catalog.onliner.by/divan/divnordstar/viskanpryamojmod",
+   "price": 2280.0,
+   "schema": "divan",
+   "category": "Диваны"
+  },
+  {
+   "name": "Диван Nord Star Оша прямой (серый)",
+   "url": "https://catalog.onliner.by/divan/divnordstar/oshapryamgr",
+   "price": 2455.0,
+   "schema": "divan",
+   "category": "Диваны"
+  },
+  {
+   "name": "Диван Nord Star Оша прямой (бежевый)",
+   "url": "https://catalog.onliner.by/divan/divnordstar/oshapryambe",
+   "price": 2455.0,
+   "schema": "divan",
+   "category": "Диваны"
+  }
+ ],
+ "стол письменный": [
+  {
+   "name": "Офисный стол Mio Tesoro Сага 120x56 2.08.06.160.1 (белый)",
+   "url": "https://catalog.onliner.by/table/miotesoro/208061601",
+   "price": 318.65,
+   "schema": "table",
+   "category": "Письменные и компьютерные столы"
+  },
+  {
+   "name": "Офисный стол Программа Техно Арго АМ-003.60 (бук)",
+   "url": "https://catalog.onliner.by/table/proteh/am00360buk",
+   "price": 689.0,
+   "schema": "table",
+   "category": "Письменные и компьютерные столы"
+  },
+  {
+   "name": "Офисный стол Mio Tesoro Сага 120x56 2.08.06.160.4 (серый)",
+   "url": "https://catalog.onliner.by/table/miotesoro/208061604",
+   "price": 327.62,
+   "schema": "table",
+   "category": "Письменные и компьютерные столы"
+  },
+  {
+   "name": "Офисный стол Mio Tesoro Сага 120x56 2.08.06.160.16 (темно-бирюзовый/ясень)",
+   "url": "https://catalog.onliner.by/table/miotesoro/2080616016",
+   "price": 339.0,
+   "schema": "table",
+   "category": "Письменные и компьютерные столы"
+  },
+  {
+   "name": "Офисный стол Mio Tesoro Ингар D 100 (серо-бирюзовый/черный)",
+   "url": "https://catalog.onliner.by/table/miotesoro/miotingard100ser",
+   "price": 453.56,
+   "schema": "table",
+   "category": "Письменные и компьютерные столы"
+  },
+  {
+   "name": "Офисный стол King Style Клайм Black (сосна каньон)",
+   "url": "https://catalog.onliner.by/table/king_style/kingklajmblackso",
+   "price": 281.0,
+   "schema": "table",
+   "category": "Письменные и компьютерные столы"
+  },
+  {
+   "name": "Офисный стол Mio Tesoro Сага 120x56 2.08.06.160.15 (серый/ясень)",
+   "url": "https://catalog.onliner.by/table/miotesoro/miotsaga120x56ko",
+   "price": 317.1,
+   "schema": "table",
+   "category": "Письменные и компьютерные столы"
+  },
+  {
+   "name": "Офисный стол Mio Tesoro Сага 120x56 2.08.06.160.6 (темно-бирюзовый)",
+   "url": "https://catalog.onliner.by/table/miotesoro/208061606",
+   "price": 317.1,
+   "schema": "table",
+   "category": "Письменные и компьютерные столы"
+  },
+  {
+   "name": "Офисный стол Mebelain Компи 73 (белый)",
+   "url": "https://catalog.onliner.by/table/mebelain/mebekompi73belyj",
+   "price": 278.72,
+   "schema": "table",
+   "category": "Письменные и компьютерные столы"
+  },
+  {
+   "name": "Офисный стол Ikea Mittzon 39529118",
+   "url": "https://catalog.onliner.by/table/ikea/ikea39529118",
+   "price": 1313.99,
+   "schema": "table",
+   "category": "Письменные и компьютерные столы"
+  }
+ ]
+}

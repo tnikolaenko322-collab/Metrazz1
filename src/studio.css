@@ -1,0 +1,818 @@
+:root {
+  --ink: #252d27;
+  --olive: #50664f;
+  --terra: #b75b37;
+  --line: #dbded6;
+  --paper: #fff;
+  --mute: #616961;
+  background: #f4f5f1;
+}
+header {
+  background: #242f29;
+}
+.top,
+main {
+  max-width: 1700px;
+  padding-inline: 3.1%;
+}
+.top {
+  height: 70px;
+}
+nav button,
+.save,
+.modes button,
+.pagehead p,
+.fieldtitle,
+.selectbox select,
+.seg button,
+.works label,
+.shoprow,
+.tablefoot button,
+.shoptools label,
+.shoptools select,
+.metrics > div,
+.budgetline,
+.totalcaption,
+.dimensions label,
+.mutedbtn,
+dialog label {
+  font-size: 14px;
+}
+.save,
+.settings,
+.actions button,
+.primary,
+.tablefoot button,
+.selectbox,
+.unitfield,
+.seg,
+.modes,
+.seg button,
+.modes button,
+dialog input,
+dialog select,
+.shoptools select {
+  border-radius: 7px;
+}
+.breadcrumb,
+.addroom,
+.sizeToggle,
+.legenditem,
+.hint,
+.shoprow small,
+.roomlist button,
+.count {
+  font-size: 13px;
+}
+.pagebuttons,
+.toolrow,
+.turn,
+.tools p,
+.objectSelect,
+.views,
+.migration {
+  display: flex;
+  align-items: center;
+}
+.pagebuttons {
+  gap: 14px;
+}
+.pagehead {
+  margin: 13px 0 23px;
+}
+.pagehead h1 {
+  font-size: clamp(34px, 3vw, 48px);
+}
+.pricesBtn,
+.addf {
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 650;
+  padding: 11px 16px;
+}
+.pricesBtn {
+  background: white;
+  border: 1px solid #c9cfc5;
+  color: #394f3f;
+}
+.pricesBtn:hover {
+  background: #eef1e8;
+}
+.addf {
+  background: var(--olive);
+  color: white;
+  padding-block: 10px;
+}
+.addf:hover {
+  background: #3e543f;
+}
+.modes,
+.seg {
+  background: #ecefe9;
+  border-color: var(--line);
+}
+.workspace {
+  grid-template-columns: minmax(232px, 0.88fr) minmax(0, 2.25fr) minmax(
+      265px,
+      1fr
+    );
+  gap: 18px;
+}
+.card,
+dialog {
+  border-radius: 13px;
+  box-shadow: 0 2px 4px #23291a05;
+}
+.olive {
+  background: #435a48;
+  border-radius: 12px 12px 0 0;
+  padding: 20px;
+}
+.olive strong {
+  font-size: clamp(27px, 2.38vw, 42px);
+  letter-spacing: -1.3px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.olive strong small {
+  font-size: 0.57em;
+  color: #e2ead7;
+}
+.budgetbar {
+  height: 7px;
+  border-radius: 8px;
+  background: #728573;
+}
+.budgetbar i {
+  background: #d6e5bb;
+}
+.metrics > div {
+  padding-block: 7px;
+  flex-wrap: wrap;
+}
+.metrics b {
+  margin-left: auto;
+}
+.cardhead {
+  height: 59px;
+}
+.cardhead h2 {
+  letter-spacing: -0.45px;
+}
+.cardhead .actions {
+  align-items: center;
+  gap: 7px;
+}
+.actions button,
+.turn button {
+  height: 32px;
+  min-width: 32px;
+  font-size: 13px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+.actions svg,
+.turn svg {
+  width: 17px;
+  height: 17px;
+}
+.actions .views {
+  background: #edf0ea;
+  padding: 3px;
+  border-radius: 7px;
+}
+.views button {
+  border: 0;
+  height: 27px;
+  font-weight: 650;
+  min-width: 39px;
+}
+.actions button[aria-pressed="true"] {
+  color: white;
+  background: var(--olive);
+}
+.stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #eeefea;
+  background-image:
+    radial-gradient(#b5bca688 0.72px, transparent 0.92px),
+    radial-gradient(ellipse, #fdfcf8, #edefe9);
+  background-size:
+    16px 16px,
+    100% 100%;
+}
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: clamp(385px, 33vw, 570px);
+  touch-action: none;
+  cursor: grab;
+  outline-offset: -3px;
+}
+.stageInfo {
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  display: grid;
+  gap: 4px;
+  pointer-events: none;
+  color: #343e34;
+  font-size: 14px;
+  font-weight: 700;
+  text-shadow: 0 1px 3px #fff;
+}
+.stageInfo small {
+  font-size: 12px;
+  color: #565e54;
+  font-weight: 550;
+}
+.plan-bottom {
+  bottom: 14px;
+  left: 15px;
+  right: 15px;
+}
+.zooms {
+  border-color: #d7dcd4;
+  background: #fffffff5;
+  border-radius: 7px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px #2033150a;
+}
+.zooms button {
+  min-width: 33px;
+  height: 32px;
+  padding: 0 7px;
+  font-size: 13px;
+  color: var(--ink);
+}
+.zooms svg {
+  width: 16px;
+  height: 16px;
+}
+.zooms button + button {
+  border-left: 1px solid #e6e8df;
+}
+.tools {
+  padding: 14px 17px;
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+.toolrow,
+.objmeta {
+  justify-content: space-between;
+  gap: 8px;
+}
+.objectSelect {
+  position: relative;
+  min-width: 0;
+  max-width: 55%;
+}
+.objectSelect svg {
+  position: absolute;
+  pointer-events: none;
+  left: 9px;
+}
+.objectSelect svg:last-child {
+  left: auto;
+  right: 9px;
+  width: 14px;
+}
+.objectSelect select {
+  font-size: 14px;
+  font-weight: 600;
+  appearance: none;
+  background: white;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  padding: 9px 28px 9px 35px;
+  width: 100%;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.tools p,
+.objmeta {
+  gap: 7px;
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 11px;
+}
+.objmeta {
+  display: flex;
+  flex-wrap: wrap;
+}
+.objmeta b {
+  color: #a34825;
+}
+.turn {
+  gap: 8px;
+  margin-top: 12px;
+}
+.turn input[type="range"] {
+  min-width: 45px;
+  flex: 1;
+  accent-color: var(--olive);
+}
+.turn label {
+  font-weight: 650;
+  white-space: nowrap;
+}
+.turn input[type="number"] {
+  border: 1px solid var(--line);
+  padding: 5px;
+  width: 63px;
+  text-align: right;
+  border-radius: 5px;
+}
+.turn button:last-child {
+  color: #9e3a26;
+}
+.palette {
+  position: absolute;
+  right: 12px;
+  bottom: calc(100% + 5px);
+  width: min(440px, 94%);
+  max-height: min(340px, 55vh);
+  overflow: auto;
+  background: white;
+  border-radius: 10px;
+  padding: 8px;
+  box-shadow: 0 10px 34px #2c382e30;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  z-index: 2;
+}
+.palette button {
+  padding: 10px;
+  font-weight: 600;
+  text-align: left;
+  justify-content: space-between;
+  border-radius: 6px;
+}
+.palette svg {
+  width: 14px;
+}
+.full {
+  border-radius: 12px;
+  box-shadow: 0 0 0 100vw #1a251eab;
+}
+.full .stage canvas {
+  height: calc(96dvh - 211px);
+  min-height: 250px;
+}
+body:has(.full, .backdrop) {
+  overflow: hidden;
+}
+.estimate {
+  min-width: 0;
+}
+.estimate table {
+  min-width: 550px;
+}
+table,
+table input,
+th,
+.group td {
+  font-size: 13px;
+}
+table input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+table input::-webkit-inner-spin-button {
+  appearance: none;
+}
+th {
+  background: #eff1ec;
+}
+.group td {
+  background: #f6f7f3;
+}
+td:nth-child(4) {
+  width: 15%;
+}
+.refprice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.refprice button {
+  font-size: 12px;
+  padding: 2px 0;
+  color: #516c55;
+  text-align: left;
+  gap: 4px;
+}
+.refprice svg {
+  width: 13px;
+  height: 13px;
+}
+.migration {
+  padding: 12px;
+  background: #f8e6d3;
+  margin-bottom: 12px;
+  justify-content: space-between;
+}
+.prices {
+  width: min(610px, 100%);
+  padding: 24px;
+}
+.backdrop {
+  grid-template-columns: minmax(0, 1fr);
+}
+.market form,
+.quote,
+.offers > div,
+.offers label,
+.examples,
+.source {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.market form input {
+  margin: 0;
+  min-width: 0;
+  font-size: 16px;
+}
+.market form .primary {
+  margin: 0;
+  width: auto;
+  font-size: 15px;
+}
+.examples {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+.examples button {
+  color: #475c46;
+  background: #edf1e9;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 13px;
+}
+.examples button:hover {
+  background: #dce7d7;
+}
+.market p,
+.quote small,
+.offers label,
+.offers b,
+.market .source {
+  font-size: 14px;
+}
+.quote {
+  padding: 16px;
+  background: #eef2e8;
+  border-radius: 9px;
+  justify-content: space-between;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+.quote strong {
+  display: block;
+  font:
+    600 23px "Golos Text Variable",
+    sans-serif;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.offers {
+  margin: 14px 0;
+}
+.offers > div {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.offers label {
+  flex: 1;
+  margin: 0;
+  font-weight: 500;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.offers a,
+.source {
+  color: #476548;
+}
+.offers b {
+  white-space: nowrap;
+}
+.offers input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  flex: none;
+  margin: 0;
+}
+.offers label:has(input:not(:checked)) {
+  opacity: 0.55;
+}
+@media (min-width: 931px) and (max-width: 1190px) {
+  .workspace {
+    grid-template-columns: 212px minmax(0, 1fr) 236px;
+    gap: 12px;
+  }
+  main,
+  .top {
+    padding-inline: 1.75%;
+  }
+  .metrics > div,
+  .seg button,
+  .works label,
+  .selectbox select,
+  .addroom {
+    font-size: 12px;
+  }
+  .pagehead p {
+    max-width: 375px;
+  }
+  .planblock h2 svg {
+    display: none;
+  }
+  .cardhead .actions {
+    gap: 4px;
+  }
+  .olive {
+    padding: 15px 11px;
+  }
+  .tools {
+    padding: 12px;
+  }
+}
+@media (max-width: 930px) {
+  .workspace {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .pagehead {
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .pagebuttons {
+    flex-direction: column-reverse;
+    gap: 7px;
+    align-items: stretch;
+  }
+  .pricesBtn {
+    padding-block: 7px;
+  }
+  .pagehead p {
+    max-width: 385px;
+  }
+  .stage canvas {
+    height: 350px;
+  }
+  .seg button,
+  .works label,
+  .selectbox select,
+  .addroom {
+    font-size: 12px;
+  }
+  .top {
+    height: auto;
+  }
+  nav button {
+    font-size: 13px;
+  }
+  .planblock h2 svg {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  .top {
+    padding: 12px 14px 0;
+  }
+  .pagehead p {
+    font-size: 13px;
+  }
+  .pagebuttons {
+    flex-direction: row-reverse;
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap-reverse;
+  }
+  .modes button {
+    min-width: 0;
+    font-size: 12px;
+    padding: 6px 8px;
+    gap: 5px;
+  }
+  .pricesBtn {
+    font-size: 12px;
+    gap: 5px;
+    padding: 7px 9px;
+  }
+  .save {
+    font-size: 12px;
+  }
+  .middle {
+    display: contents;
+  }
+  .middle > .card:first-child {
+    order: -2;
+  }
+  .estimate {
+    order: 2;
+  }
+  .workspace {
+    align-items: stretch;
+  }
+  .stage canvas {
+    height: clamp(285px, 76vw, 370px);
+  }
+  .cardhead {
+    height: 52px;
+    padding: 0 10px;
+  }
+  .cardhead .actions,
+  .turn {
+    gap: 4px;
+  }
+  .actions .views button {
+    min-width: 30px;
+  }
+  .cardhead h2,
+  .totalhead h2 {
+    font-size: 15px;
+  }
+  .planblock .actions button,
+  .turn button {
+    min-width: 28px;
+    padding: 4px;
+  }
+  .actions svg,
+  .turn svg {
+    width: 15px;
+  }
+  .tools {
+    padding: 11px;
+  }
+  .tools p {
+    font-size: 12px;
+  }
+  .objectSelect select,
+  .addf {
+    font-size: 12px;
+  }
+  .addf {
+    padding: 10px;
+    white-space: nowrap;
+    gap: 4px;
+  }
+  .turn input[type="number"] {
+    width: 48px;
+    appearance: textfield;
+  }
+  .turn input::-webkit-inner-spin-button {
+    appearance: none;
+  }
+  .stageInfo {
+    top: 9px;
+    left: 10px;
+    font-size: 12px;
+  }
+  .plan-bottom {
+    bottom: 9px;
+    left: 9px;
+    right: 9px;
+  }
+  .stageInfo small,
+  .legenditem,
+  .shoprow,
+  .shoptools select,
+  .shoptools label {
+    font-size: 12px;
+  }
+  .prices {
+    padding: 15px;
+  }
+  .prices .dialoghead h2 {
+    font-size: 19px;
+  }
+  .palette button {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .shoprow span:first-of-type {
+    overflow-wrap: anywhere;
+    max-width: 84%;
+  }
+  .tablefoot {
+    padding: 10px;
+  }
+  .tablefoot button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 390px) {
+  .planblock h2 {
+    font-size: 14px;
+  }
+  .planblock .actions button[title="Сетка 50 см"] {
+    display: none;
+  }
+  .logo {
+    font-size: 25px;
+  }
+  .save span {
+    display: none;
+  }
+  nav button {
+    font-size: 12px;
+  }
+  .pricesBtn,
+  .modes button {
+    font-size: 11px;
+  }
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin: 22px 0;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+footer details {
+  flex: 1;
+  min-width: min(100%, 360px);
+}
+footer summary,
+footer a {
+  color: var(--olive);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 650;
+}
+footer p,
+footer li {
+  font-size: 16px;
+  line-height: 1.55;
+  max-width: 76ch;
+  margin: 12px 0;
+}
+footer h3 {
+  margin-top: 20px;
+}
+@media print {
+  footer,
+  .migration {
+    display: none !important;
+  }
+}
+.seg button {
+  font-size: clamp(11px, 0.96vw, 14px);
+}
+.works label {
+  line-height: 1.35;
+  padding-block: 4px;
+}
+button,
+input,
+select {
+  touch-action: manipulation;
+}
+input[type="range"] {
+  touch-action: pan-y;
+}
+.stage canvas {
+  touch-action: none;
+}
+@media (min-width: 931px) and (max-width: 1070px) {
+  .pagehead p {
+    max-width: 340px;
+  }
+  .pagebuttons {
+    gap: 7px;
+  }
+  .pricesBtn {
+    padding-inline: 9px;
+  }
+  .modes button {
+    min-width: 80px;
+  }
+}
+@media (max-width: 680px) {
+  .seg button {
+    font-size: 13px;
+  }
+  .workspace > .middle {
+    display: contents;
+  }
+  .estimate {
+    max-width: 100%;
+  }
+  .stageInfo {
+    background: #f5f6efdb;
+    padding: 3px 6px;
+    border-radius: 4px;
+  }
+}
