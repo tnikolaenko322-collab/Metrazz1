@@ -3,25 +3,25 @@ import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Save,
+  PanelLeft,
+  PanelRight,
+  LayoutDashboard,
+  CircleHelp,
+  ArrowUpRight,
   Search,
   Trash2,
   Settings2,
-  SlidersHorizontal,
   Hammer,
   Truck,
-  ChevronRight,
   ChevronDown,
   Plus,
   Check,
-  Ruler,
   Layers3,
   ClipboardList,
   Download,
   Printer,
   FolderOpen,
   Pencil,
-  Wallet,
-  ChartPie,
   Info,
   X,
   RotateCcw,
@@ -56,16 +56,16 @@ import {
   Mode,
 } from "./model";
 const colors = [
-  "#758163",
-  "#b97c5d",
-  "#baaa89",
-  "#869b9c",
-  "#555d58",
-  "#9d8b91",
-  "#adaa76",
-  "#aa8d78",
-  "#84928c",
-  "#b2a29a",
+  "#ce623b",
+  "#68857b",
+  "#e1a969",
+  "#6f849a",
+  "#b8b0a2",
+  "#816461",
+  "#84975b",
+  "#95658e",
+  "#56604e",
+  "#c19187",
 ];
 function Numeric({
   value,
@@ -118,7 +118,7 @@ function App() {
     [filter, Filter] = useState("Все категории"),
     [msg, Msg] = useState(""),
     [nav, Nav] = useState("Планировщик"),
-    [expanded, Expanded] = useState(false);
+    [panel, setPanel] = useState("");
   const p = projects.find((a) => a.id === pid) || projects[0],
     r = p.rooms.find((a) => a.id === rid) || p.rooms[0],
     money = (v: number) => num(v, 2) + " " + p.currency;
@@ -135,8 +135,8 @@ function App() {
     Lookup({ query: query.trim() || "Ламинат", item });
     Modal("prices");
   }
-  function apply(v: Quote) {
-    if (lookup.item) edit(lookup.item.id, { price: v.price, source: v.source });
+  function apply(v: Quote, target?: Item) {
+    if (target) edit(target.id, { price: v.price, source: v.source });
     else
       room({
         extra: [
@@ -152,7 +152,7 @@ function App() {
         ],
       });
     Modal("");
-    Msg(lookup.item ? "Цена обновлена" : "Товар добавлен в смету и закупки");
+    Msg(target ? "Цена обновлена" : "Товар добавлен в смету и закупки");
   }
   function source(i: Item) {
     if (i.source) return i.source;
@@ -183,11 +183,14 @@ function App() {
   }, [msg]);
   useEffect(() => {
     const esc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") Modal("");
+      if (e.key === "Escape") {
+        if (modal) Modal("");
+        else setPanel("");
+      }
     };
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
-  }, []);
+  }, [modal]);
   const all = p.rooms.flatMap((b) => items(b, p.mode, p.currency)),
     current = items(r, p.mode, p.currency),
     sum = (a: Item[]) => a.reduce((s, i) => s + amount(i), 0),
@@ -219,7 +222,8 @@ function App() {
       return;
     }
     Nav(n);
-    document.getElementById(n)?.scrollIntoView({ behavior: "smooth" });
+    setPanel("");
+    document.querySelector(".middle")?.scrollTo(0, 0);
   }
   function edit(id: string, v: Partial<Item>) {
     room({ edits: { ...r.edits, [id]: { ...r.edits[id], ...v } } });
@@ -296,7 +300,7 @@ function App() {
       Ps([...projects, n]);
       Pid(n.id);
       Rid("");
-      Nav("Планировщик");
+      jump("Планировщик");
     }
     if (modal === "settings") {
       set({
@@ -332,29 +336,46 @@ function App() {
     Modal("");
   };
   const printData = <h1>{p.name}</h1>;
-  let offset = 0;
+  const planner = nav === "Планировщик";
   return (
     <>
       <header>
         <div className="top">
-          <a className="logo" href="#" onClick={() => Nav("Планировщик")}>
+          <a className="logo" href="#" onClick={() => jump("Планировщик")}>
             <svg viewBox="0 0 34 31" aria-hidden="true">
               <path d="M1 28V3h24v7H8v18zm11 0V14h14V3h7v25z" />
             </svg>
             метраж<span>.</span>
           </a>
+          <button
+            className="projectSwitcher"
+            onClick={() => Modal("projects")}
+            title="Мои проекты"
+          >
+            <span>{p.name}</span>
+            <ChevronDown />
+          </button>
           <nav>
-            {["Мои проекты", "Планировщик", "Смета", "Закупки"].map((n) => (
+            {["Планировщик", "Смета", "Закупки"].map((n, i) => (
               <button
                 key={n}
+                aria-current={nav === n ? "page" : undefined}
                 className={nav === n ? "active" : ""}
                 onClick={() => jump(n)}
               >
-                {n}
+                {
+                  [<LayoutDashboard />, <ClipboardList />, <ShoppingBasket />][
+                    i
+                  ]
+                }
+                {i ? n : "Планировка"}
               </button>
             ))}
           </nav>
           <div className="headright">
+            <button title="Справка" onClick={() => Modal("help")}>
+              <CircleHelp />
+            </button>
             <button
               className="save"
               aria-label="Сохранить проект"
@@ -362,7 +383,7 @@ function App() {
                 if (save()) Msg("Проект сохранён в этом браузере");
               }}
             >
-              <Save /> <span>Сохранить проект</span>
+              <Save /> <span>Сохранить</span>
             </button>
             <button
               className="settings"
@@ -374,44 +395,16 @@ function App() {
           </div>
         </div>
       </header>
-      <main id="Планировщик">
-        <div className="breadcrumb">
-          <button onClick={() => Modal("projects")}>Мои проекты</button>
-          <ChevronRight />
-          {p.name}
-          <button
-            title="Редактировать проект"
-            onClick={() => Modal("settings")}
-          >
-            <Pencil size={12} />
+      <main
+        className={planner ? "planner" : nav === "Смета" ? "sheet" : "basket"}
+      >
+        <div className="mobileBar">
+          <button onClick={() => setPanel("left")}>
+            <PanelLeft /> Параметры
           </button>
-        </div>
-        <div className="pagehead">
-          <div>
-            <h1>Планировщик</h1>
-            <p>Расставьте мебель и рассчитайте бюджет в белорусских рублях.</p>
-          </div>
-          <div className="pagebuttons">
-            <button className="pricesBtn" onClick={() => search("Ламинат")}>
-              <Search />
-              Цены в Беларуси
-            </button>
-            <div className="modes">
-              {(["Ремонт", "Переезд"] as Mode[]).map((m, i) => (
-                <button
-                  key={m}
-                  className={p.mode === m ? "on" : ""}
-                  onClick={() => {
-                    set({ mode: m });
-                    Filter("Все категории");
-                  }}
-                >
-                  {i ? <Truck /> : <Hammer />}
-                  {m}
-                </button>
-              ))}
-            </div>
-          </div>
+          <button onClick={() => setPanel("right")}>
+            {money(total)} <PanelRight />
+          </button>
         </div>
         {p.previousCurrency && (
           <div className="migration">
@@ -423,16 +416,52 @@ function App() {
             </button>
           </div>
         )}
-        <div className="workspace">
+        <div className="workspace" data-panel={panel}>
+          {panel && (
+            <button
+              className="scrim"
+              onClick={() => setPanel("")}
+              aria-label="Закрыть панель"
+            />
+          )}
           <aside className="left card">
             <div className="cardhead">
-              <h2>
-                <SlidersHorizontal />
-                Параметры
-              </h2>
+              <h2>Параметры</h2>
+              <button
+                className="closePanel"
+                title="Закрыть"
+                onClick={() => setPanel("")}
+              >
+                <X />
+              </button>
             </div>
             <section>
-              <label className="fieldtitle">Тип помещения</label>
+              <div className="modes">
+                {(["Ремонт", "Переезд"] as Mode[]).map((m, i) => (
+                  <button
+                    key={m}
+                    className={p.mode === m ? "on" : ""}
+                    onClick={() => {
+                      set({ mode: m });
+                      Filter("Все категории");
+                    }}
+                  >
+                    {i ? <Truck /> : <Hammer />}
+                    {m}
+                  </button>
+                ))}
+              </div>
+              <div className="rowtitle">
+                <h3>Помещение</h3>
+                <button
+                  className="addroom"
+                  title="Добавить помещение"
+                  onClick={() => Modal("room")}
+                >
+                  <Plus />
+                  Добавить
+                </button>
+              </div>
               <div className="selectbox">
                 <DoorOpen />
                 <select
@@ -454,10 +483,6 @@ function App() {
                 </select>
                 <ChevronDown />
               </div>
-              <button className="addroom" onClick={() => Modal("room")}>
-                <Plus />
-                Добавить помещение
-              </button>
               {p.rooms.length > 1 && (
                 <div className="roomlist">
                   {p.rooms.map((b, i) => (
@@ -471,31 +496,22 @@ function App() {
                   ))}
                 </div>
               )}
-              <label className="fieldtitle">Площадь помещения</label>
-              <div className="unitfield">
-                <Numeric
-                  label="Площадь помещения"
-                  value={area(r)}
-                  min={1}
-                  max={10000}
-                  onChange={(v) =>
-                    room({
-                      w: Math.sqrt((v * r.w) / r.h),
-                      h: Math.sqrt((v * r.h) / r.w),
-                    })
-                  }
-                />
-                <span>м²</span>
-              </div>
-              <button
-                className="sizeToggle"
-                onClick={() => Expanded(!expanded)}
-              >
-                <Ruler />
-                Размеры помещения
-                <ChevronDown className={expanded ? "rotate" : ""} />
-              </button>
-              {expanded && (
+              <div className="measure">
+                <label className="fieldtitle">Площадь, м²</label>
+                <div className="unitfield">
+                  <Numeric
+                    label="Площадь помещения"
+                    value={area(r)}
+                    min={1}
+                    max={10000}
+                    onChange={(v) =>
+                      room({
+                        w: Math.sqrt((v * r.w) / r.h),
+                        h: Math.sqrt((v * r.h) / r.w),
+                      })
+                    }
+                  />
+                </div>
                 <div className="dimensions">
                   {(["w", "h"] as const).map((k, i) => (
                     <label key={k}>
@@ -510,7 +526,7 @@ function App() {
                     </label>
                   ))}
                 </div>
-              )}
+              </div>
               {p.mode === "Ремонт" && (
                 <>
                   <label className="fieldtitle">Уровень отделки</label>
@@ -530,7 +546,7 @@ function App() {
             </section>
             <section className="works">
               <h3>
-                Перечень работ{" "}
+                Работы{" "}
                 <span className="count">
                   {defs(p.mode).filter((d) => r.chosen.includes(d[0])).length}
                 </span>
@@ -559,14 +575,14 @@ function App() {
             </section>
           </aside>
           <div className="middle">
-            <div className="card">
+            <div className="card drawingArea">
               <Plan key={r.id + r.type} r={r} update={room} search={search} />
             </div>
             <div id="Смета" className="card estimate">
               <div className="cardhead">
                 <h2>
                   <ClipboardList />
-                  Смета помещения
+                  Смета · {r.type}
                 </h2>
                 <div className="actions">
                   <button
@@ -700,21 +716,89 @@ function App() {
                 <b>{money(sum(current))}</b>
               </div>
             </div>
+            <div id="Закупки" className="card shopping">
+              <div className="cardhead">
+                <h2>
+                  <ShoppingBasket />
+                  Чек-лист закупок
+                </h2>
+                <div className="actions">
+                  <button onClick={() => Modal("purchase")}>
+                    <Plus />
+                    Своя позиция
+                  </button>
+                  <button
+                    title="Печать чек-листа"
+                    onClick={() => print("shopping")}
+                  >
+                    <Printer />
+                  </button>
+                </div>
+              </div>
+              <div className="shoptools">
+                <label>
+                  Куплено {bought} из {shopping.length}
+                  <progress value={bought} max={Math.max(1, shopping.length)} />
+                </label>
+                <select
+                  value={filter}
+                  onChange={(e) => Filter(e.target.value)}
+                  aria-label="Фильтр закупок"
+                >
+                  {[
+                    "Все категории",
+                    ...new Set(shopping.map((i) => i.group)),
+                  ].map((q) => (
+                    <option key={q}>{q}</option>
+                  ))}
+                </select>
+              </div>
+              {shopping
+                .filter((i) => filter === "Все категории" || i.group === filter)
+                .map((i) => (
+                  <label className="shoprow" key={i.id}>
+                    <input
+                      type="checkbox"
+                      aria-label={"Куплено — " + i.name}
+                      checked={p.bought.includes(i.id)}
+                      onChange={(e) =>
+                        set({
+                          bought: e.target.checked
+                            ? [...p.bought, i.id]
+                            : p.bought.filter((k) => k !== i.id),
+                        })
+                      }
+                    />
+                    <span>{i.name}</span>
+                    <small>{i.group}</small>
+                    <span>
+                      {num(i.qty, 2)} {i.unit}
+                    </span>
+                    <b>{money(i.qty * i.price)}</b>
+                  </label>
+                ))}
+            </div>
           </div>
           <aside className="right">
             <div className="card totals">
               <div className="olive">
                 <div className="totalhead">
-                  <Wallet />
                   <h2>Бюджет проекта</h2>
                   <button
                     title="Настроить бюджет"
                     onClick={() => Modal("settings")}
                   >
-                    <Settings2 />
+                    <Pencil />
+                  </button>
+                  <button
+                    className="closePanel"
+                    title="Закрыть"
+                    onClick={() => setPanel("")}
+                  >
+                    <X />
                   </button>
                 </div>
-                <div className="totalcaption">Общая стоимость</div>
+
                 <strong key={round(total)}>
                   {num(total, 2)} <small>{p.currency}</small>
                 </strong>
@@ -722,7 +806,7 @@ function App() {
                   <i style={{ width: Math.min(100, percent) + "%" }} />
                 </div>
                 <div className="budgetline">
-                  <span>из {money(p.budget)}</span>
+                  <span>Лимит {money(p.budget)}</span>
                   <b>{percent}%</b>
                 </div>
               </div>
@@ -742,59 +826,26 @@ function App() {
                   </div>
                 ))}
                 <div className={"balance " + (total > p.budget ? "over" : "")}>
-                  <span>
-                    {total > p.budget ? "Сверх бюджета" : "Остаток бюджета"}
-                  </span>
+                  <span>{total > p.budget ? "Сверх бюджета" : "Остаток"}</span>
                   <b>{money(Math.abs(p.budget - total))}</b>
                 </div>
               </div>
             </div>
             <div className="card distribution">
               <div className="cardhead">
-                <h2>
-                  <ChartPie />
-                  Структура расходов
-                </h2>
+                <h2>Структура расходов</h2>
               </div>
-              <div className="donut">
-                <svg viewBox="0 0 120 120">
-                  <circle
-                    cx="60"
-                    cy="60"
-                    r="48"
-                    stroke="#deded5"
-                    strokeWidth="13"
-                    fill="none"
+              <div className="stack">
+                {groups.map(({ g, n }, i) => (
+                  <i
+                    key={g}
+                    title={g + " · " + money(n)}
+                    style={{
+                      width: sub ? (n / sub) * 100 + "%" : "0%",
+                      background: colors[i % colors.length],
+                    }}
                   />
-                  {groups.map(({ g, n }, i) => {
-                    const a = sub ? (n / sub) * 100 : 0,
-                      start = offset;
-                    offset += a;
-                    return (
-                      <circle
-                        key={g}
-                        cx="60"
-                        cy="60"
-                        r="48"
-                        fill="none"
-                        stroke={colors[i % colors.length]}
-                        strokeWidth="13"
-                        pathLength="100"
-                        strokeDasharray={
-                          Math.max(0, a - 0.75) +
-                          " " +
-                          (100 - Math.max(0, a - 0.75))
-                        }
-                        strokeDashoffset={-start}
-                        transform="rotate(-90 60 60)"
-                      />
-                    );
-                  })}
-                </svg>
-                <div>
-                  <b>{groups.length}</b>
-                  <span>статей затрат</span>
-                </div>
+                ))}
               </div>
               <div className="legend">
                 {groups.map(({ g, n }, i) => (
@@ -803,89 +854,32 @@ function App() {
                       className="dot"
                       style={{ background: colors[i % colors.length] }}
                     />
-                    {g}
-                    <b>{sub ? Math.round((n / sub) * 100) : 0}%</b>
-                    <div className="mini">
-                      <i
-                        style={{
-                          width: (sub ? (n / sub) * 100 : 0) + "%",
-                          background: colors[i % colors.length],
-                        }}
-                      />
-                    </div>
+                    <span>{g}</span>
+                    <b title={money(n)}>
+                      {sub ? Math.round((n / sub) * 100) : 0}%
+                    </b>
                   </div>
                 ))}
               </div>
             </div>
+            <div className="budgetActions">
+              <button
+                className="primary"
+                onClick={() => jump(nav === "Смета" ? "Планировщик" : "Смета")}
+              >
+                {nav === "Смета" ? "К планировке" : "Открыть смету"}
+                <ArrowUpRight />
+              </button>
+              <button className="pricesBtn" onClick={() => search("Ламинат")}>
+                <Search />
+                Цены в Беларуси
+              </button>
+            </div>
             <div className="hint">
-              <Info />
-              Работы и позиции без источника рассчитаны ориентировочно. Для
-              проверки цены нажмите на лупу в смете.
+              <Info />В смете можно уточнить цены материалов и стоимость работ.
             </div>
           </aside>
         </div>
-        <div id="Закупки" className="card shopping">
-          <div className="cardhead">
-            <h2>
-              <ShoppingBasket />
-              Чек-лист закупок
-            </h2>
-            <div className="actions">
-              <button onClick={() => Modal("purchase")}>
-                <Plus />
-                Своя позиция
-              </button>
-              <button
-                title="Печать чек-листа"
-                onClick={() => print("shopping")}
-              >
-                <Printer />
-              </button>
-            </div>
-          </div>
-          <div className="shoptools">
-            <label>
-              Куплено {bought} из {shopping.length}
-              <progress value={bought} max={Math.max(1, shopping.length)} />
-            </label>
-            <select
-              value={filter}
-              onChange={(e) => Filter(e.target.value)}
-              aria-label="Фильтр закупок"
-            >
-              {["Все категории", ...new Set(shopping.map((i) => i.group))].map(
-                (q) => (
-                  <option key={q}>{q}</option>
-                ),
-              )}
-            </select>
-          </div>
-          {shopping
-            .filter((i) => filter === "Все категории" || i.group === filter)
-            .map((i) => (
-              <label className="shoprow" key={i.id}>
-                <input
-                  type="checkbox"
-                  aria-label={"Куплено — " + i.name}
-                  checked={p.bought.includes(i.id)}
-                  onChange={(e) =>
-                    set({
-                      bought: e.target.checked
-                        ? [...p.bought, i.id]
-                        : p.bought.filter((k) => k !== i.id),
-                    })
-                  }
-                />
-                <span>{i.name}</span>
-                <small>{i.group}</small>
-                <span>
-                  {num(i.qty, 2)} {i.unit}
-                </span>
-                <b>{money(i.qty * i.price)}</b>
-              </label>
-            ))}
-        </div>
-        <About />
       </main>
       {modal && (
         <div
@@ -895,7 +889,9 @@ function App() {
           }}
         >
           <dialog
-            className={modal === "prices" ? "prices" : ""}
+            className={
+              modal === "prices" ? "prices" : modal === "help" ? "help" : ""
+            }
             open
             aria-modal="true"
             aria-labelledby="modal-title"
@@ -920,6 +916,7 @@ function App() {
               <h2 id="modal-title">
                 {
                   {
+                    help: "Справка",
                     prices: "Цены в Беларуси",
                     settings: "Настройки проекта",
                     room: "Новое помещение",
@@ -935,7 +932,9 @@ function App() {
                 <X />
               </button>
             </div>
-            {modal === "prices" ? (
+            {modal === "help" ? (
+              <About />
+            ) : modal === "prices" ? (
               <Prices query={lookup.query} item={lookup.item} apply={apply} />
             ) : modal === "projects" ? (
               <>

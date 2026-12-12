@@ -12,7 +12,8 @@ import {
   Trash2,
   Undo2,
   Search,
-  Move3d,
+  ChevronLeft,
+  ChevronRight,
   Scan,
   ChevronDown,
   Camera,
@@ -20,6 +21,44 @@ import {
 import { Room, Furniture, area, num, uid } from "./model";
 import { sizes, fit, fits, place, overlaps } from "./layout";
 import { scene } from "./scene";
+const heights: Record<string, number> = {
+  Торшер: 1.75,
+  Растение: 1.52,
+  Телевизор: 1.37,
+  Шкаф: 2.1,
+  Стол: 0.58,
+  Ванна: 0.65,
+};
+function Preview({ type }: { type: string }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current!;
+    const [w, h] = sizes[type];
+    const draw = () => {
+      if (el.clientWidth)
+        scene(
+          el,
+          {
+            type: "",
+            w,
+            h,
+            furn: [{ type, id: "model", x: 0.5, y: 0.5, angle: 0 }],
+          },
+          25,
+          24,
+          1,
+          false,
+          false,
+          "",
+          heights[type] ?? 0.95,
+        );
+    };
+    const resize = new ResizeObserver(draw);
+    resize.observe(el);
+    return () => resize.disconnect();
+  }, [type]);
+  return <canvas aria-hidden ref={ref} />;
+}
 export function Plan({
   r,
   update,
@@ -32,11 +71,11 @@ export function Plan({
   const [zoom, Z] = useState(1),
     [full, F] = useState(false),
     [grid, G] = useState(false),
-    [menu, M] = useState(false),
     [id, select] = useState(""),
     [top, view] = useState(false),
     [angle, A] = useState(32),
     [pitch, P] = useState(32);
+  const shelf = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null),
     projection = useRef<ReturnType<typeof scene> | null>(null);
   const drag = useRef<{
@@ -72,6 +111,7 @@ export function Plan({
   useLayoutEffect(() => {
     const el = canvas.current!;
     const draw = () => {
+      if (!el.clientWidth || !el.clientHeight) return;
       projection.current = scene(el, r, angle, pitch, zoom, top, grid, id);
     };
     draw();
@@ -81,15 +121,14 @@ export function Plan({
   }, [r, angle, pitch, zoom, top, grid, id]);
   useEffect(() => {
     function esc(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        if (menu) M(false);
-        else if (full) F(false);
+      if (e.key === "Escape" && !document.querySelector("dialog, .scrim")) {
+        if (full) F(false);
         else select("");
       }
     }
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
-  }, [menu, full]);
+  }, [full]);
   function hit(e: React.PointerEvent<HTMLCanvasElement>) {
     const b = e.currentTarget.getBoundingClientRect();
     return projection.current?.hit(e.clientX - b.left, e.clientY - b.top) || "";
@@ -98,8 +137,8 @@ export function Plan({
     <div className={"planblock " + (full ? "full" : "")}>
       <div className="cardhead">
         <h2>
-          <Box />
-          План помещения
+          {r.type}
+          <span>{num(area(r), 2)} м²</span>
         </h2>
         <div className="actions">
           <div className="views">
@@ -112,6 +151,7 @@ export function Plan({
                   Z(1);
                 }}
               >
+                {i ? <Box /> : <Scan />}
                 {v}
               </button>
             ))}
@@ -181,7 +221,7 @@ export function Plan({
           }}
           onPointerDown={(e) => {
             if (!e.isPrimary) return;
-            M(false);
+
             e.currentTarget.setPointerCapture(e.pointerId);
             const key = hit(e);
             select(key);
@@ -226,14 +266,6 @@ export function Plan({
           onPointerUp={() => (drag.current = null)}
           onPointerCancel={() => (drag.current = null)}
         />
-        <div className="stageInfo">
-          <span>
-            {r.type} · {num(area(r), 2)} м²
-          </span>
-          <small>
-            {num(r.w, 2)} × {num(r.h, 2)} м
-          </small>
-        </div>
         <div className="plan-bottom">
           <div className="zooms">
             <button
@@ -264,6 +296,9 @@ export function Plan({
               </>
             )}
           </div>
+          <span className="rotateHint">
+            {top ? "Вид сверху" : "Тяните за фон, чтобы вращать комнату"}
+          </span>
           <div className="zooms">
             <button
               title="Уменьшить"
@@ -287,6 +322,7 @@ export function Plan({
       </div>
       <div className="tools">
         <div className="toolrow">
+          <h3>{selected ? "Поворот мебели" : "Добавить мебель"}</h3>
           <div className="objectSelect">
             <Armchair />
             <select
@@ -294,7 +330,7 @@ export function Plan({
               value={selected?.id || ""}
               onChange={(e) => select(e.target.value)}
             >
-              <option value="">Мебель ({r.furn.length})</option>
+              <option value="">На плане · {r.furn.length}</option>
               {r.furn.map((f, i) => (
                 <option value={f.id} key={f.id}>
                   {f.type} · {i + 1}
@@ -303,18 +339,38 @@ export function Plan({
             </select>
             <ChevronDown />
           </div>
-          <button
-            className="addf"
-            aria-expanded={menu}
-            onClick={() => M(!menu)}
-          >
-            {menu ? <X /> : <Plus />}Добавить мебель
-          </button>
+          {selected ? (
+            <button title="Снять выделение" onClick={() => select("")}>
+              <X />
+            </button>
+          ) : (
+            <>
+              <button
+                className="paging"
+                title="Предыдущие предметы"
+                onClick={() =>
+                  shelf.current?.scrollBy({ left: -330, behavior: "smooth" })
+                }
+              >
+                <ChevronLeft />
+              </button>
+              <button
+                className="paging"
+                title="Следующие предметы"
+                onClick={() =>
+                  shelf.current?.scrollBy({ left: 330, behavior: "smooth" })
+                }
+              >
+                <ChevronRight />
+              </button>
+            </>
+          )}
         </div>
-        {menu && (
-          <div className="palette">
+        {!selected && (
+          <div className="palette" ref={shelf}>
             {Object.keys(sizes).map((type) => (
               <button
+                title={"Добавить · " + type}
                 key={type}
                 onClick={() => {
                   remember();
@@ -324,10 +380,10 @@ export function Plan({
                   );
                   update({ furn: [...r.furn, f] });
                   select(f.id);
-                  M(false);
                 }}
               >
-                {type}
+                <Preview type={type} />
+                <span>{type}</span>
                 <Plus />
               </button>
             ))}
@@ -416,14 +472,7 @@ export function Plan({
               </b>
             </div>
           </>
-        ) : (
-          <p>
-            <Move3d />
-            {top
-              ? "Выберите предмет, чтобы переместить или повернуть его"
-              : "Тяните за фон, чтобы вращать комнату, или за мебель, чтобы двигать её"}
-          </p>
-        )}
+        ) : null}
       </div>
     </div>
   );

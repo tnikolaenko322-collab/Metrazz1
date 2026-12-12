@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <script>
-      if (location.hostname.endsWith(".github.io")) {
+      if (location.hostname.endsWith(".github.io") && !location.pathname.includes("/docs/")) {
         const deployment = new URL("./docs/", location.href);
         deployment.search = location.search;
         deployment.hash = location.hash;
@@ -11,7 +11,7 @@
       }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#282b28" />
+    <meta name="theme-color" content="#ffffff" />
     <title>метраж. — 3D-планировщик ремонта и переезда в Беларуси</title>
     <link rel="icon" href="/mark.svg" />
   </head>

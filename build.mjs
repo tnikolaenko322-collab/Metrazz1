@@ -8,7 +8,10 @@ import {
 const text = (p) => read(p, "utf8");
 const asset = (url, type) =>
   "data:" + type + ";base64," + read("dist" + url).toString("base64");
-const html = text("dist/index.html");
+const html = text("dist/index.html").replace(
+  /<script>\s*if \(location\.hostname[\s\S]*?<\/script>/,
+  "",
+);
 const style = text("dist" + html.match(/href="([^"]+\.css)"/)[1]).replace(
   /url\((\/assets\/[^)]+\.woff2)\)/g,
   (_, p) => "url(" + asset(p, "font/woff2") + ")",
@@ -60,6 +63,12 @@ const archive = zipSync({
   ...Object.fromEntries(source.map((p) => ["source/" + p, read(p)])),
 });
 write("dist/metrazh.zip", archive);
+if (process.argv.includes("--pages")) {
+  mkdirSync("docs", { recursive: true });
+  write("docs/index.html", page);
+  write("docs/metrazh.html", page);
+  write("docs/metrazh.zip", archive);
+}
 const worker =
   text("api.mjs").replace(
     "export async function prices",

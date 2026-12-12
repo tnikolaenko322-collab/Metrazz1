@@ -22,7 +22,7 @@ export function Prices({
 }: {
   query: string;
   item?: Item;
-  apply: (v: Quote) => void;
+  apply: (v: Quote, target?: Item) => void;
 }) {
   const [q, Q] = useState(query),
     [term, T] = useState(query),
@@ -34,6 +34,8 @@ export function Prices({
     [error, E] = useState(false);
   const controller = useRef<AbortController | null>(null);
   async function run(value: string) {
+    const target =
+      item && normalize(term) === normalize(query) ? item : undefined;
     const key = normalize(value);
     if (!key) return;
     controller.current?.abort();
@@ -48,7 +50,11 @@ export function Prices({
     E(false);
     const timeout = setTimeout(() => a.abort(), 6500);
     try {
-      if (location.protocol === "file:") throw Error();
+      if (
+        location.protocol === "file:" ||
+        location.hostname.endsWith(".github.io")
+      )
+        throw Error();
       const res = await fetch("/api/prices?q=" + encodeURIComponent(key), {
         signal: a.signal,
       });
@@ -88,28 +94,33 @@ export function Prices({
     ламинат: "laminate",
     грунтовка: "primer",
   };
+  const target =
+    item && normalize(term) === normalize(query) ? item : undefined;
   const key =
     group ||
     keys.find(
       (k) =>
         k.startsWith(preferred[normalize(term)] + "-") &&
-        (!item || k.endsWith("-" + item.unit)),
+        (!target || k.endsWith("-" + target.unit)),
     ) ||
-    keys.find((k) => item && k.endsWith("-" + item.unit)) ||
+    keys.find((k) => target && k.endsWith("-" + target.unit)) ||
     keys[0];
   const options = rows.filter((o) => category(o) === key),
     picked = options.filter((o) => !skip.includes(o.url));
   const avg = mean(picked.map((o) => units(o).value)),
     unit = options.length ? units(options[0]).unit : "",
     date = (live || snapshotDate).split("-").reverse().join(".");
-  const match = !item || unit === item.unit;
+  const match = !target || unit === target.unit;
   const add = () =>
-    apply({
-      name: normalize(term)[0].toUpperCase() + normalize(term).slice(1),
-      unit,
-      price: avg,
-      source: "Onlíner · " + date + " · " + picked.length + " мод. · " + term,
-    });
+    apply(
+      {
+        name: normalize(term)[0].toUpperCase() + normalize(term).slice(1),
+        unit,
+        price: avg,
+        source: "Onlíner · " + date + " · " + picked.length + " мод. · " + term,
+      },
+      target,
+    );
   return (
     <div className="market">
       <form
@@ -193,7 +204,7 @@ export function Prices({
               disabled={!match || !picked.length || loading}
               onClick={add}
             >
-              {item ? (
+              {target ? (
                 <>
                   <Check />
                   Применить
@@ -205,14 +216,14 @@ export function Prices({
               )}
             </button>
           </div>
-          {item && (
+          {target && (
             <p>
               {match
-                ? "Обновится цена позиции «" + item.name + "»."
+                ? "Обновится цена позиции «" + target.name + "»."
                 : "Для «" +
-                  item.name +
+                  target.name +
                   "» нужна цена за " +
-                  item.unit +
+                  target.unit +
                   " Выберите товары с той же единицей."}
             </p>
           )}
