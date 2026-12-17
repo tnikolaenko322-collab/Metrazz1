@@ -19,7 +19,7 @@ import {
   Camera,
 } from "lucide-react";
 import { Room, Furniture, area, num, uid } from "./model";
-import { sizes, fit, fits, place, overlaps } from "./layout";
+import { dimensions, sizes, fit, fits, place, overlaps } from "./layout";
 import { scene } from "./scene";
 const heights: Record<string, number> = {
   Торшер: 1.75,
@@ -94,6 +94,10 @@ export function Plan({
         g.id === f.id ? fit({ ...f, example: false }, r) : g,
       ),
     });
+  const resize = (f: Furniture) => {
+    const next = fit(f, r);
+    setFurniture(fits(next, r) ? next : place(next, r));
+  };
   const selected = r.furn.find((f) => f.id === id);
   const turn = (angle: number) => {
     if (selected) setFurniture({ ...selected, angle });
@@ -322,7 +326,7 @@ export function Plan({
       </div>
       <div className="tools">
         <div className="toolrow">
-          <h3>{selected ? "Поворот мебели" : "Добавить мебель"}</h3>
+          <h3>{selected ? "Параметры" : "Добавить мебель"}</h3>
           <div className="objectSelect">
             <Armchair />
             <select
@@ -457,15 +461,63 @@ export function Plan({
               </button>
             </div>
             <div className="objmeta">
-              <span>
-                {sizes[selected.type]
-                  .map((v) => Math.round(v * 100))
-                  .join(" × ")}{" "}
-                см
-              </span>
+              <div className="sizeEdit">
+                {(["width", "depth"] as const).map((key, i) => (
+                  <label key={selected.id + key + dimensions(selected)[i]}>
+                    {i ? "Глубина" : "Ширина"}{" "}
+                    <input
+                      aria-label={(i ? "Глубина" : "Ширина") + " предмета, см"}
+                      type="number"
+                      min="10"
+                      max="800"
+                      defaultValue={Math.round(dimensions(selected)[i] * 100)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") e.currentTarget.blur();
+                      }}
+                      onBlur={(e) => {
+                        const value = Math.round(+e.target.value);
+                        if (
+                          value >= 10 &&
+                          value <= 800 &&
+                          value !== Math.round(dimensions(selected)[i] * 100)
+                        ) {
+                          remember();
+                          resize({ ...selected, [key]: value / 100 });
+                        } else
+                          e.target.value = String(
+                            Math.round(dimensions(selected)[i] * 100),
+                          );
+                      }}
+                    />{" "}
+                    см
+                  </label>
+                ))}
+                {selected.type === "Диван" && (
+                  <select
+                    aria-label="Форма дивана"
+                    value={selected.corner || ""}
+                    onChange={(e) => {
+                      remember();
+                      const corner = e.target.value as Furniture["corner"];
+                      resize({
+                        ...selected,
+                        corner: corner || undefined,
+                        depth:
+                          !!selected.corner === !!corner
+                            ? selected.depth
+                            : undefined,
+                      });
+                    }}
+                  >
+                    <option value="">Прямой</option>
+                    <option value="left">Угол слева</option>
+                    <option value="right">Угол справа</option>
+                  </select>
+                )}
+              </div>
               <b role="status">
                 {!fits(selected, r)
-                  ? "Не помещается в комнате"
+                  ? "Выходит за контур"
                   : overlaps(selected, r)
                     ? "Предметы пересекаются"
                     : ""}

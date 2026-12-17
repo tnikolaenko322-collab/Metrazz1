@@ -1,3 +1,4 @@
+import { rectangle, contains, type Point } from "./geometry";
 import type { Room, Furniture } from "./model";
 export const sizes: Record<string, [number, number]> = {
   Диван: [2.36, 0.96],
@@ -13,11 +14,51 @@ export const sizes: Record<string, [number, number]> = {
   Стул: [0.48, 0.48],
   Ванна: [1.72, 0.76],
   Раковина: [0.75, 0.48],
+  Унитаз: [0.4, 0.7],
   "Кухонный гарнитур": [2.6, 0.6],
 };
+export const dimensions = (f: Furniture): [number, number] => [
+  f.width ?? sizes[f.type][0],
+  f.depth ?? (f.corner ? 1.65 : sizes[f.type][1]),
+];
+// Local floor rectangles in metres. The chaise only occupies one side.
+export function sections(f: Furniture) {
+  const [w, d] = dimensions(f);
+  if (!f.corner) return [{ x: 0, y: 0, w, d }];
+  const main = (d * 0.96) / 1.65;
+  return [
+    { x: 0, y: (main - d) / 2, w, d: main },
+    {
+      x: ((f.corner === "left" ? -1 : 1) * w * 0.705) / 2.36,
+      y: main / 2,
+      w: (w * 0.77) / 2.36,
+      d: d - main,
+    },
+  ];
+}
+function parts(f: Furniture, r: Pick<Room, "w" | "h">): Furniture[] {
+  if (!f.corner) return [f];
+  const a = rad(f.angle);
+  return sections(f).map(({ x, y, w, d }) => ({
+    ...f,
+    corner: undefined,
+    width: w,
+    depth: d,
+    x: f.x + (x * Math.cos(a) - y * Math.sin(a)) / r.w,
+    y: f.y + (x * Math.sin(a) + y * Math.cos(a)) / r.h,
+  }));
+}
+export function footprint(f: Furniture, r: Pick<Room, "w" | "h">): Point[] {
+  const [w, h] = dimensions(f),
+    a = rad(f.angle);
+  return rectangle.map(([u, v]) => [
+    f.x + (w * (u - 0.5) * Math.cos(a) - h * (v - 0.5) * Math.sin(a)) / r.w,
+    f.y + (w * (u - 0.5) * Math.sin(a) + h * (v - 0.5) * Math.cos(a)) / r.h,
+  ]);
+}
 export const rad = (a: number) => (a * Math.PI) / 180;
 export function fit(f: Furniture, r: Pick<Room, "w" | "h">) {
-  const [w, h] = sizes[f.type],
+  const [w, h] = dimensions(f),
     a = rad(f.angle),
     c = Math.abs(Math.cos(a)),
     s = Math.abs(Math.sin(a)),
@@ -28,29 +69,38 @@ export function fit(f: Furniture, r: Pick<Room, "w" | "h">) {
   return { ...f, x: clamp(f.x, dx), y: clamp(f.y, dy) };
 }
 export function fits(f: Furniture, r: Room) {
-  const [w, h] = sizes[f.type],
+  const [w, h] = dimensions(f),
     a = rad(f.angle),
     c = Math.abs(Math.cos(a)),
     s = Math.abs(Math.sin(a));
+  const shape = r.shape;
+  if (
+    shape &&
+    parts(f, r).some((part) => !contains(shape.corners, footprint(part, r)))
+  )
+    return false;
   return w * c + h * s <= r.w + 0.00001 && h * c + w * s <= r.h + 0.00001;
 }
 export function overlaps(f: Furniture, r: Room) {
   const axes = (b: Furniture) => [rad(b.angle), rad(b.angle + 90)];
   const reach = (b: Furniture, a: number) =>
-    sizes[b.type].reduce(
+    dimensions(b).reduce(
       (v, s, i) => v + (s * Math.abs(Math.cos(a - axes(b)[i]))) / 2,
       0,
     );
+  const collides = (f: Furniture, g: Furniture) =>
+    [...axes(f), ...axes(g)].every(
+      (a) =>
+        Math.abs(
+          (f.x - g.x) * r.w * Math.cos(a) + (f.y - g.y) * r.h * Math.sin(a),
+        ) <
+        reach(f, a) + reach(g, a) - 0.002,
+    );
+  const own = parts(f, r);
   return r.furn.some(
     (g) =>
       g.id !== f.id &&
-      [...axes(f), ...axes(g)].every(
-        (a) =>
-          Math.abs(
-            (f.x - g.x) * r.w * Math.cos(a) + (f.y - g.y) * r.h * Math.sin(a),
-          ) <
-          reach(f, a) + reach(g, a) - 0.002,
-      ),
+      parts(g, r).some((other) => own.some((part) => collides(part, other))),
   );
 }
 export function place(f: Furniture, r: Room) {
@@ -65,7 +115,7 @@ export function place(f: Furniture, r: Room) {
           },
           r,
         );
-      if (!overlaps(g, r)) return g;
+      if (fits(g, r) && !overlaps(g, r)) return g;
     }
   return fit(f, r);
 }

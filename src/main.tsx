@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Save,
+  PenTool,
   PanelLeft,
   PanelRight,
   LayoutDashboard,
@@ -32,6 +33,10 @@ import "@fontsource-variable/manrope/index.css";
 import "@fontsource-variable/golos-text/index.css";
 import "./style.css";
 import "./studio.css";
+import "./drawing.css";
+import { Drawing, positioned } from "./Drawing";
+import { Welcome, blankRoom } from "./Client";
+import { invalidPlan, withNeighbors } from "./geometry";
 import { Prices, Quote } from "./Prices";
 import { layout, fit } from "./layout";
 import { priceOf } from "./market";
@@ -44,6 +49,7 @@ import {
   makeRoom,
   demo,
   restore,
+  firstVisit,
   round,
   storage,
   uid,
@@ -110,14 +116,25 @@ function App() {
         return null;
       }
     }),
-    [rid, Rid] = useState(""),
+    [welcome, showWelcome] = useState<"first" | "new" | "">(() =>
+      firstVisit() ? "first" : "",
+    ),
+    [saved, markSaved] = useState(true),
+    [rid, Rid] = useState(
+      () =>
+        (projects.find((a) => a.id === pid) || projects[0]).activeRoom || "",
+    ),
     [modal, Modal] = useState(""),
     [lookup, Lookup] = useState<{ query: string; item?: Item }>({
       query: "Ламинат",
     }),
     [filter, Filter] = useState("Все категории"),
     [msg, Msg] = useState(""),
-    [nav, Nav] = useState("Планировщик"),
+    [nav, Nav] = useState(
+      () =>
+        (projects.find((a) => a.id === pid) || projects[0]).view ||
+        "Планировщик",
+    ),
     [panel, setPanel] = useState("");
   const p = projects.find((a) => a.id === pid) || projects[0],
     r = p.rooms.find((a) => a.id === rid) || p.rooms[0],
@@ -127,9 +144,15 @@ function App() {
   const room = (change: Partial<Room>) => {
     if (change.w || change.h)
       change.furn = r.furn.map((f) => fit(f, { ...r, ...change }));
-    set({
-      rooms: p.rooms.map((b) => (b.id === r.id ? { ...b, ...change } : b)),
-    });
+    const data = p.rooms.map((b) => (b.id === r.id ? { ...b, ...change } : b));
+    if (r.shape && (change.w || change.h)) {
+      const error = invalidPlan(positioned(data));
+      if (error) {
+        Msg(error);
+        return;
+      }
+    }
+    set({ rooms: data });
   };
   function search(query: string, item?: Item) {
     Lookup({ query: query.trim() || "Ламинат", item });
@@ -164,17 +187,59 @@ function App() {
   }
   const save = () => {
     try {
-      localStorage.setItem(storage, JSON.stringify(projects));
+      const snapshot = JSON.stringify(
+        projects.map((a) =>
+          a.id === p.id ? { ...a, view: nav, activeRoom: r.id } : a,
+        ),
+      );
+      const previous = localStorage.getItem(storage);
+      if (previous !== snapshot) {
+        if (previous) {
+          try {
+            if (JSON.parse(previous)?.length)
+              localStorage.setItem(storage + "-backup", previous);
+          } catch {}
+        }
+        try {
+          localStorage.setItem(storage, snapshot);
+        } catch {
+          localStorage.removeItem(storage + "-backup");
+          localStorage.setItem(storage, snapshot);
+        }
+      }
       localStorage.setItem("metrazh-active", p.id);
+      markSaved(true);
       return true;
     } catch {
-      Msg("Браузер не смог сохранить проект");
+      markSaved(false);
       return false;
     }
   };
-  useEffect(() => {
-    save();
-  }, [projects, p.id]);
+  React.useLayoutEffect(() => {
+    if (!welcome) save();
+  }, [projects, p.id, r.id, nav, welcome]);
+  function openProject(z: Project) {
+    Pid(z.id);
+    Rid(z.activeRoom || "");
+    Filter("Все категории");
+    Modal("");
+    showWelcome("");
+    jump(z.view || "Планировщик");
+  }
+  function captureCurrent() {
+    return projects.map((z) =>
+      z.id === p.id ? { ...z, view: nav, activeRoom: r.id } : z,
+    );
+  }
+  function start(z: Project) {
+    Ps(welcome === "first" ? [z] : [...captureCurrent(), z]);
+    openProject(z);
+  }
+  function example() {
+    const z = demo();
+    z.name = "Пример · Гостиная";
+    start(z);
+  }
   useEffect(() => {
     if (msg) {
       const t = setTimeout(() => Msg(""), 3000);
@@ -290,20 +355,21 @@ function App() {
     const f = new FormData(e.currentTarget),
       v = (k: string) => String(f.get(k) || "").trim();
     if (modal === "room") {
-      const n = makeRoom(v("type"));
+      const n = r.shape
+        ? blankRoom(
+            v("type"),
+            Math.max(...positioned(p.rooms).map((b) => b.shape!.x + b.w)),
+            0,
+            5,
+            3.6,
+          )
+        : makeRoom(v("type"));
       set({ rooms: [...p.rooms, n] });
       Rid(n.id);
     }
-    if (modal === "new") {
-      const n = demo();
-      n.name = v("name");
-      Ps([...projects, n]);
-      Pid(n.id);
-      Rid("");
-      jump("Планировщик");
-    }
     if (modal === "settings") {
       set({
+        client: v("client"),
         currency: "BYN",
         budget: Number(v("budget")),
         reserve: Number(v("reserve")),
@@ -335,8 +401,29 @@ function App() {
     }
     Modal("");
   };
-  const printData = <h1>{p.name}</h1>;
+  if (welcome)
+    return (
+      <Welcome
+        start={start}
+        example={example}
+        back={
+          welcome === "new"
+            ? () => {
+                showWelcome("");
+                Modal("projects");
+              }
+            : undefined
+        }
+      />
+    );
+  const printData = (
+    <h1>
+      {p.name}
+      {p.client ? " · " + p.client : ""}
+    </h1>
+  );
   const planner = nav === "Планировщик";
+  const drawing = nav === "Чертёж";
   return (
     <>
       <header>
@@ -350,25 +437,35 @@ function App() {
           <button
             className="projectSwitcher"
             onClick={() => Modal("projects")}
-            title="Мои проекты"
+            title={p.client ? "Мои проекты · " + p.client : "Мои проекты"}
+            aria-label="Мои проекты"
           >
             <span>{p.name}</span>
             <ChevronDown />
           </button>
           <nav>
-            {["Планировщик", "Смета", "Закупки"].map((n, i) => (
+            {["Чертёж", "Планировщик", "Смета", "Закупки"].map((n, i) => (
               <button
                 key={n}
                 aria-current={nav === n ? "page" : undefined}
                 className={nav === n ? "active" : ""}
-                onClick={() => jump(n)}
+                onClick={() => {
+                  if (drawing && p.draft && n !== "Чертёж") {
+                    Msg("Замкните контур или отмените рисование");
+                    return;
+                  }
+                  jump(n);
+                }}
               >
                 {
-                  [<LayoutDashboard />, <ClipboardList />, <ShoppingBasket />][
-                    i
-                  ]
+                  [
+                    <PenTool />,
+                    <LayoutDashboard />,
+                    <ClipboardList />,
+                    <ShoppingBasket />,
+                  ][i]
                 }
-                {i ? n : "Планировка"}
+                {i === 1 ? "Мебель" : n}
               </button>
             ))}
           </nav>
@@ -395,7 +492,24 @@ function App() {
           </div>
         </div>
       </header>
+      {!saved && (
+        <div className="storageWarning" role="alert">
+          Браузер не смог сохранить изменения. Проверьте свободное место и
+          доступ к локальному хранилищу.
+        </div>
+      )}
+      {drawing && (
+        <Drawing
+          key={p.id}
+          current={r}
+          project={p}
+          update={set}
+          select={Rid}
+          next={() => jump("Планировщик")}
+        />
+      )}
       <main
+        hidden={drawing}
         className={planner ? "planner" : nav === "Смета" ? "sheet" : "basket"}
       >
         <div className="mobileBar">
@@ -470,10 +584,12 @@ function App() {
                   onChange={(e) =>
                     room({
                       type: e.target.value,
-                      furn: [
-                        ...layout(e.target.value),
-                        ...r.furn.filter((f) => !f.example),
-                      ].map((f) => fit(f, r)),
+                      furn: r.shape
+                        ? r.furn
+                        : [
+                            ...layout(e.target.value),
+                            ...r.furn.filter((f) => !f.example),
+                          ].map((f) => fit(f, r)),
                     })
                   }
                 >
@@ -496,6 +612,12 @@ function App() {
                   ))}
                 </div>
               )}
+              {r.shape && (
+                <button className="toDraw" onClick={() => jump("Чертёж")}>
+                  <PenTool />
+                  Изменить контур
+                </button>
+              )}
               <div className="measure">
                 <label className="fieldtitle">Площадь, м²</label>
                 <div className="unitfield">
@@ -506,8 +628,8 @@ function App() {
                     max={10000}
                     onChange={(v) =>
                       room({
-                        w: Math.sqrt((v * r.w) / r.h),
-                        h: Math.sqrt((v * r.h) / r.w),
+                        w: r.w * Math.sqrt(v / area(r)),
+                        h: r.h * Math.sqrt(v / area(r)),
                       })
                     }
                   />
@@ -576,7 +698,14 @@ function App() {
           </aside>
           <div className="middle">
             <div className="card drawingArea">
-              <Plan key={r.id + r.type} r={r} update={room} search={search} />
+              {!drawing && (
+                <Plan
+                  key={r.id + r.type}
+                  r={withNeighbors(r, p.rooms)}
+                  update={room}
+                  search={search}
+                />
+              )}
             </div>
             <div id="Смета" className="card estimate">
               <div className="cardhead">
@@ -943,20 +1072,31 @@ function App() {
                     <button
                       key={z.id}
                       onClick={() => {
-                        Pid(z.id);
-                        Rid("");
-                        Filter("Все категории");
-                        Modal("");
+                        if (z.id === p.id) {
+                          Modal("");
+                          return;
+                        }
+                        Ps(captureCurrent());
+                        openProject(z);
                       }}
                     >
                       <FolderOpen />
-                      {z.name}
+                      <div>
+                        {z.name}
+                        {z.client && <small>{z.client}</small>}
+                      </div>
                       <span>{z.rooms.length} пом.</span>
                       {p.id === z.id && <Check />}
                     </button>
                   ))}
                 </div>
-                <button className="primary" onClick={() => Modal("new")}>
+                <button
+                  className="primary"
+                  onClick={() => {
+                    Modal("");
+                    showWelcome("new");
+                  }}
+                >
                   <Plus />
                   Создать проект
                 </button>
@@ -972,7 +1112,13 @@ function App() {
                   <button
                     className="primary"
                     onClick={() => {
-                      set({ ...demo(), id: p.id });
+                      set({
+                        ...demo(),
+                        id: p.id,
+                        client: p.client,
+                        name: p.name,
+                        draft: undefined,
+                      });
                       Rid("");
                       Filter("Все категории");
                       Modal("");
@@ -985,7 +1131,17 @@ function App() {
               </>
             ) : (
               <form onSubmit={form}>
-                {(modal === "new" || modal === "settings") && (
+                {modal === "settings" && (
+                  <label>
+                    Имя клиента
+                    <input
+                      name="client"
+                      defaultValue={p.client || ""}
+                      maxLength={48}
+                    />
+                  </label>
+                )}
+                {modal === "settings" && (
                   <label>
                     Название проекта
                     <input

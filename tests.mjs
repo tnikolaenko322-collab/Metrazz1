@@ -5,7 +5,7 @@ import { prices } from "./api.mjs";
 const code = await build({
   stdin: {
     contents:
-      "export * from './src/model';export * from './src/market';export * from './src/layout'",
+      "export * from './src/model';export * from './src/market';export * from './src/layout';export * from './src/geometry'",
     resolveDir: process.cwd(),
   },
   bundle: true,
@@ -135,4 +135,106 @@ test("filter by currency, stock and link", async () => {
   } finally {
     global.fetch = fetch;
   }
+});
+test("Concave contour determines costs and placement", () => {
+  const points = [
+    [0, 0],
+    [4, 0],
+    [4, 3],
+    [2, 3],
+    [2, 1.5],
+    [0, 1.5],
+  ];
+  assert.ok(m.valid(points));
+  assert.ok(
+    !m.valid([
+      [0, 0],
+      [4, 3],
+      [4, 0],
+      [0, 4],
+    ]),
+  );
+  const r = { ...m.makeRoom(), ...m.geometry(points), furn: [] };
+  assert.equal(m.area(r), 9);
+  assert.equal(
+    m.items(r, "Ремонт", "BYN").find((i) => i.name === "Ламинат").qty,
+    9.72,
+  );
+  const f = { id: "test", x: 0.2, y: 0.7, type: "Стул", angle: 40 };
+  assert.equal(m.fits(f, r), false);
+  assert.equal(m.fits({ ...f, x: 0.8 }, r), true);
+});
+test("Opening is projected to the adjoining wall without duplicating its record", () => {
+  const r = { ...m.makeRoom(), shape: m.emptyShape() };
+  const door = { kind: "Дверь", edge: 1, at: 0.25, width: 0.8, id: "door" };
+  r.shape.openings.push(door);
+  const neighbor = { ...m.makeRoom(), shape: m.emptyShape(r.w, 0) };
+  assert.equal(m.invalidPlan([r, neighbor]), "");
+  const shared = m.withNeighbors(neighbor, [r, neighbor]).shape.openings;
+  assert.equal(shared.length, 1);
+  assert.equal(shared[0].edge, 3);
+  assert.ok(Math.abs(shared[0].at - 0.75) < 1e-6);
+  assert.equal(neighbor.shape.openings.length, 0);
+  neighbor.shape.openings.push({
+    ...door,
+    id: "window",
+    kind: "Окно",
+    edge: 3,
+    at: 0.75,
+  });
+  assert.match(m.invalidPlan([r, neighbor]), /Проёмы/);
+  neighbor.shape.x -= 1;
+  assert.match(m.invalidPlan([r, neighbor]), /Комнаты/);
+});
+test("Resized sofa and chaise orientation determine occupied space", () => {
+  const r = m.makeRoom();
+  const sofa = {
+    type: "Диван",
+    id: "sofa",
+    x: 0.5,
+    y: 0.5,
+    angle: 0,
+    width: 3,
+    corner: "left",
+  };
+  const small = {
+    type: "Стул",
+    id: "chair",
+    x: 0.68,
+    y: 0.64,
+    angle: 0,
+    width: 0.35,
+    depth: 0.35,
+  };
+  r.furn = [sofa, small];
+  assert.deepEqual(m.dimensions(sofa), [3, 1.65]);
+  assert.equal(m.overlaps(sofa, r), false);
+  assert.equal(m.overlaps({ ...sofa, corner: "right" }, r), true);
+  assert.equal(m.fits({ ...sofa, width: 6 }, r), false);
+});
+test("Recovery retains project, client, unfinished walls and legacy v3", () => {
+  const old = m.demo();
+  const next = {
+    ...old,
+    client: "Тест",
+    view: "Чертёж",
+    draft: {
+      points: [
+        [0, 1],
+        [4, 1],
+      ],
+      replace: old.rooms[0].id,
+    },
+  };
+  const entries = new Map();
+  global.localStorage = { getItem: (key) => entries.get(key) ?? null };
+  assert.ok(m.firstVisit());
+  entries.set("metrazh-projects-v3", JSON.stringify([old]));
+  assert.ok(!m.firstVisit());
+  assert.deepEqual(m.restore(), [old]);
+  entries.set(m.storage + "-backup", JSON.stringify([next]));
+  entries.set(m.storage, "{");
+  assert.deepEqual(m.restore(), [next]);
+  entries.set(m.storage, JSON.stringify([next, old]));
+  assert.deepEqual(m.restore(), [next, old]);
 });

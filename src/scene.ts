@@ -1,5 +1,6 @@
+import { edges, openingSpan, distance } from "./geometry";
 import { Furniture, Room, num } from "./model";
-import { rad, sizes } from "./layout";
+import { sections, dimensions, rad, sizes } from "./layout";
 
 type P = [number, number];
 type V = [number, number, number];
@@ -32,7 +33,7 @@ const shade = (color: string, k: number) =>
 
 export function scene(
   el: HTMLCanvasElement,
-  r: Pick<Room, "w" | "h" | "furn" | "type">,
+  r: Pick<Room, "w" | "h" | "furn" | "type" | "shape">,
   angle: number,
   pitch: number,
   zoom: number,
@@ -87,9 +88,11 @@ export function scene(
     xy(dx / scale, dy / scale / sin, -A);
   let ox = 0,
     oy = 0,
-    rot = 0;
+    rot = 0,
+    stretchX = 1,
+    stretchY = 1;
   const point = (x: number, y: number, z: number): P => {
-    const [u, v] = xy(x, y, rot);
+    const [u, v] = xy(x * stretchX, y * stretchY, rot);
     return screen(u + ox, v + oy, z);
   };
   const paths: { id: string; path: Path2D }[] = [];
@@ -218,11 +221,35 @@ export function scene(
     return seed / 2147483647;
   };
   if (!previewHeight) {
-    shadow(0, 0, -0.17, w + 0.06, h + 0.06, 0.28, 0.8);
-    block(0, 0, -0.18, w + 0.22, h + 0.22, 0.17, "#c7b9a2");
-    surface(0, 0, 0, w, h, "#b39071");
+    const outline = r.shape?.corners.map(([x, y]): P => [
+      (x - 0.5) * w,
+      (y - 0.5) * h,
+    ]);
     c.save();
-    c.clip(surface(0, 0, 0, w, h, "#c7a484"));
+    if (outline) {
+      const floor = outline.map(([x, y]) => screen(x, y));
+      c.save();
+      c.shadowColor = "#38271055";
+      c.shadowBlur = 16;
+      c.shadowOffsetY = 10;
+      path(
+        outline.map(([x, y]) => screen(x, y, -0.16)),
+        "#b7a792",
+      );
+      c.restore();
+      for (const { a, b } of edges(outline)) {
+        const pa = screen(...a),
+          pb = screen(...b);
+        if (pa[0] > pb[0])
+          path([pa, pb, screen(...b, -0.16), screen(...a, -0.16)], "#b9ab94");
+      }
+      c.clip(path(floor, "#c7a484"));
+    } else {
+      shadow(0, 0, -0.17, w + 0.06, h + 0.06, 0.28, 0.8);
+      block(0, 0, -0.18, w + 0.22, h + 0.22, 0.17, "#c7b9a2");
+      surface(0, 0, 0, w, h, "#b39071");
+      c.clip(surface(0, 0, 0, w, h, "#c7a484"));
+    }
     const plank = Math.max(0.171, h / 65, w / 100);
     for (let row = 0; row < h / plank; row++) {
       const y = -h / 2 + row * plank;
@@ -272,7 +299,10 @@ export function scene(
           grad(screen(0, Y), screen(0, Y - i * 0.5), "#51392465", "#51392400"),
         );
     }
-    if (["Гостиная", "Вся квартира", "Спальня", "Детская"].includes(r.type)) {
+    if (
+      !outline &&
+      ["Гостиная", "Вся квартира", "Спальня", "Детская"].includes(r.type)
+    ) {
       const a = Math.min(3.19, w * 0.72),
         b = Math.min(2.28, h * 0.7),
         x = -w * 0.07;
@@ -337,109 +367,211 @@ export function scene(
         );
     }
     c.restore();
-    // The two receding walls are shown as a cutaway.
-    for (let i = 0; i < 4; i++) {
-      rot = (i * Math.PI) / 2;
-      const length = i % 2 ? h : w,
-        d = i % 2 ? w : h;
-      if (!top && Math.cos(rot + A) <= 0.001) continue;
-      const y = -d / 2;
-      block(0, y - 0.055, 0, length + 0.215, 0.11, wall, "#f5f1e6");
-      const face = (
-        x: number,
-        z: number,
-        u: number,
-        t: number,
-        fill: Fill,
-        offset = 0.003,
-      ) =>
-        path(
-          [
-            [x - u / 2, z],
-            [x + u / 2, z],
-            [x + u / 2, z + t],
-            [x - u / 2, z + t],
-          ].map(([X, Z]) => point(X, y + offset, Z)),
-          fill,
-        );
-      if (!top) {
-        const tone = i % 2 ? "#b8c2ac" : "#f1eadd";
-        face(
-          0,
-          0,
-          length,
-          wall,
-          grad(
-            point(-length / 2, y, 0),
-            point(length / 2, y, wall),
-            shade(tone, 0.82),
-            tone,
-          ),
-        );
-        block(0, y + 0.016, 0, length, 0.032, 0.093, "#fdfaf2");
-      }
-      if (i === 0) {
-        const u = length * 0.52,
-          b = wall * 0.27,
-          t = wall * 0.64;
-        if (!top) {
-          face(0, b - 0.035, u + 0.1, t + 0.08, "#a69b88");
-          face(
+    if (outline && r.shape) {
+      for (const { a, b, i } of edges(outline)) {
+        ox = a[0];
+        oy = a[1];
+        rot = Math.atan2(b[1] - a[1], b[0] - a[0]);
+        const length = distance(a, b),
+          visible = !top && Math.cos(A + rot) > 0.001;
+        const openings = r.shape.openings
+          .filter((o) => o.edge === i)
+          .map((o) => ({ ...openingSpan(o, length), kind: o.kind }))
+          .sort((a, b) => a.start - b.start);
+        const panel = (start: number, end: number) => {
+          if (end - start < 0.001) return;
+          block(
+            (start + end) / 2,
+            -0.043,
             0,
-            b,
-            u,
-            t,
-            grad(point(0, y, b), point(0, y, b + t), "#ffffef", "#bbdce6"),
+            end - start + 0.01,
+            0.095,
+            visible ? wall : 0.055,
+            top ? "#54574f" : "#ece9dc",
           );
-          for (let j = 0; j < 13; j++) {
-            const x = -u * 0.49 + random() * u * 0.98;
-            face(x, b, u * 0.06, t * (0.05 + random() * 0.23), "#f5f9ec88");
-          }
-          for (let j = -1; j <= 1; j++)
-            face((j * u) / 2, b, 0.055, t, "#fffdf4");
-          face(0, b + t * 0.73, u, 0.038, "#fdf9f2");
-          face(0, b + t, u + 0.08, 0.055, "#fffdf7");
-          block(0, y + 0.06, b - 0.06, u + 0.23, 0.15, 0.06, "#fcf8ec");
-          for (let j of [-1, 1])
-            for (let n = 0; n < 6; n++)
-              face(
-                j * (u / 2 - 0.06 + n * 0.061),
-                0.14,
-                0.067,
-                wall - 0.22,
-                n % 2 ? "#e7d9c4" : "#cdbfaa",
+          if (visible)
+            block(
+              (start + end) / 2,
+              0.015,
+              0,
+              end - start,
+              0.038,
+              0.09,
+              "#fcfaf2",
+            );
+        };
+        let from = 0;
+        for (const { start, end, width, kind, center } of openings) {
+          panel(from, start);
+          from = end;
+          const window = kind === "Окно",
+            ink = window ? "#8bcedd" : kind === "Вход" ? "#cf5829" : "#ac8057";
+          if (visible) {
+            const sill = window ? wall * 0.31 : 0,
+              head = wall * 0.91;
+            block(center, -0.05, 0, width, 0.1, sill, "#eee8dc");
+            block(center, -0.05, head, width, 0.1, wall - head, "#eee8dc");
+            block(
+              center,
+              -0.03,
+              sill,
+              width,
+              0.045,
+              head - sill,
+              window ? "#c4e6ee" : kind === "Вход" ? "#985b3f" : "#c49b71",
+            );
+            for (const x of [start, end, ...(window ? [center] : [])])
+              block(
+                x,
+                0.017,
+                sill,
+                0.045,
+                0.052,
+                head - sill,
+                window ? "#fffef3" : "#805c45",
               );
-        } else block(0, y - 0.055, 0, u, 0.11, 0.08, "#85b9c9");
-      } else if (!top && length >= 2) {
-        for (const j of [-1, 1]) {
-          const x = j * 0.42,
-            b = wall * 0.46;
-          face(x, b, 0.68, 0.84, "#604633");
-          face(x, b + 0.025, 0.63, 0.79, "#fff8e9");
-          face(x, b + 0.1, 0.51, 0.64, j === 1 ? "#e7d6b7" : "#dadfd3");
-          path(
-            Array.from({ length: 36 }, (_, k) =>
-              point(
-                x + 0.16 * Math.cos((k * Math.PI) / 18),
-                y + 0.008,
-                b + 0.505 + 0.16 * Math.sin((k * Math.PI) / 18),
-              ),
-            ),
-            j === 1 ? "#c26942" : "#faf4e1",
-          );
+            if (window)
+              block(center, 0.025, sill, width + 0.08, 0.19, 0.053, "#faf7f2");
+            else
+              block(
+                end - 0.13,
+                0.046,
+                wall * 0.46,
+                0.095,
+                0.064,
+                0.038,
+                "#43372f",
+              );
+          } else {
+            block(center, -0.04, 0, width, 0.1, 0.018, ink);
+            if (!window && top) {
+              line(
+                [
+                  [start, 0, 0],
+                  [start, width, 0],
+                ],
+                ink,
+                1.5,
+              );
+              line(
+                Array.from({ length: 21 }, (_, j): V => [
+                  start + width * Math.cos((j * Math.PI) / 40),
+                  width * Math.sin((j * Math.PI) / 40),
+                  0,
+                ]),
+                ink,
+                0.8,
+              );
+            }
+          }
+        }
+        panel(from, length);
+      }
+      ox = oy = rot = 0;
+    } else
+      // The two receding walls are shown as a cutaway.
+      for (let i = 0; i < 4; i++) {
+        rot = (i * Math.PI) / 2;
+        const length = i % 2 ? h : w,
+          d = i % 2 ? w : h;
+        if (!top && Math.cos(rot + A) <= 0.001) continue;
+        const y = -d / 2;
+        block(0, y - 0.055, 0, length + 0.215, 0.11, wall, "#f5f1e6");
+        const face = (
+          x: number,
+          z: number,
+          u: number,
+          t: number,
+          fill: Fill,
+          offset = 0.003,
+        ) =>
           path(
             [
-              [-0.255, 0.32],
-              [-0.08, 0.41],
-              [0.255, 0.18],
-              [0.255, 0.1],
-              [-0.255, 0.1],
-            ].map(([X, Z]) => point(x + X, y + 0.009, b + Z)),
-            j === 1 ? "#80654c" : "#81917a",
+              [x - u / 2, z],
+              [x + u / 2, z],
+              [x + u / 2, z + t],
+              [x - u / 2, z + t],
+            ].map(([X, Z]) => point(X, y + offset, Z)),
+            fill,
           );
+        if (!top) {
+          const tone = i % 2 ? "#b8c2ac" : "#f1eadd";
+          face(
+            0,
+            0,
+            length,
+            wall,
+            grad(
+              point(-length / 2, y, 0),
+              point(length / 2, y, wall),
+              shade(tone, 0.82),
+              tone,
+            ),
+          );
+          block(0, y + 0.016, 0, length, 0.032, 0.093, "#fdfaf2");
+        }
+        if (i === 0) {
+          const u = length * 0.52,
+            b = wall * 0.27,
+            t = wall * 0.64;
+          if (!top) {
+            face(0, b - 0.035, u + 0.1, t + 0.08, "#a69b88");
+            face(
+              0,
+              b,
+              u,
+              t,
+              grad(point(0, y, b), point(0, y, b + t), "#ffffef", "#bbdce6"),
+            );
+            for (let j = 0; j < 13; j++) {
+              const x = -u * 0.49 + random() * u * 0.98;
+              face(x, b, u * 0.06, t * (0.05 + random() * 0.23), "#f5f9ec88");
+            }
+            for (let j = -1; j <= 1; j++)
+              face((j * u) / 2, b, 0.055, t, "#fffdf4");
+            face(0, b + t * 0.73, u, 0.038, "#fdf9f2");
+            face(0, b + t, u + 0.08, 0.055, "#fffdf7");
+            block(0, y + 0.06, b - 0.06, u + 0.23, 0.15, 0.06, "#fcf8ec");
+            for (let j of [-1, 1])
+              for (let n = 0; n < 6; n++)
+                face(
+                  j * (u / 2 - 0.06 + n * 0.061),
+                  0.14,
+                  0.067,
+                  wall - 0.22,
+                  n % 2 ? "#e7d9c4" : "#cdbfaa",
+                );
+          } else block(0, y - 0.055, 0, u, 0.11, 0.08, "#85b9c9");
+        } else if (!top && length >= 2) {
+          for (const j of [-1, 1]) {
+            const x = j * 0.42,
+              b = wall * 0.46;
+            face(x, b, 0.68, 0.84, "#604633");
+            face(x, b + 0.025, 0.63, 0.79, "#fff8e9");
+            face(x, b + 0.1, 0.51, 0.64, j === 1 ? "#e7d6b7" : "#dadfd3");
+            path(
+              Array.from({ length: 36 }, (_, k) =>
+                point(
+                  x + 0.16 * Math.cos((k * Math.PI) / 18),
+                  y + 0.008,
+                  b + 0.505 + 0.16 * Math.sin((k * Math.PI) / 18),
+                ),
+              ),
+              j === 1 ? "#c26942" : "#faf4e1",
+            );
+            path(
+              [
+                [-0.255, 0.32],
+                [-0.08, 0.41],
+                [0.255, 0.18],
+                [0.255, 0.1],
+                [-0.255, 0.1],
+              ].map(([X, Z]) => point(x + X, y + 0.009, b + Z)),
+              j === 1 ? "#80654c" : "#81917a",
+            );
+          }
         }
       }
-    }
     rot = 0;
     if (top) {
       c.font = "600 13px Manrope Variable, sans-serif";
@@ -499,29 +631,30 @@ export function scene(
   const depth = (f: Furniture) => sy * f.x * w + sx * f.y * h;
   for (const f of r.furn) {
     origin(f);
-    const [u, v] = sizes[f.type];
-    shadow(
-      0.016,
-      0.03,
-      0.025,
-      u * 0.965,
-      v * 0.95,
-      0.115,
-      1,
-      ["Стол", "Растение", "Торшер"].includes(f.type) ? 0.32 : 0.065,
-    );
-    if (f.id === id)
-      surface(
-        0,
-        0,
-        0.033,
-        u + 0.125,
-        v + 0.125,
-        "#ef935425",
-        0.06,
-        "#b45325",
-        2.4,
+    for (const { x, y, w: u, d: v } of sections(f)) {
+      shadow(
+        x + 0.016,
+        y + 0.03,
+        0.025,
+        u * 0.965,
+        v * 0.95,
+        0.115,
+        1,
+        ["Стол", "Растение", "Торшер"].includes(f.type) ? 0.32 : 0.065,
       );
+      if (f.id === id)
+        surface(
+          x,
+          y,
+          0.033,
+          u + 0.125,
+          v + 0.125,
+          "#ef935425",
+          0.06,
+          "#b45325",
+          2.4,
+        );
+    }
   }
   for (const f of [...r.furn].sort((a, b) => depth(a) - depth(b))) {
     origin(f);
@@ -530,6 +663,14 @@ export function scene(
       oak = "#bf8659",
       dark = "#544336",
       white = "#f9f4e9";
+    const [width, depth] = dimensions(f);
+    stretchX = width / u;
+    stretchY = depth / (f.corner ? 1.65 : v);
+    if (f.corner) {
+      const [dx, dy] = xy(0, -0.345 * stretchY, rot);
+      ox += dx;
+      oy += dy;
+    }
     const legs = (z: number) => {
       for (const i of [-1, 1])
         for (const j of [-1, 1])
@@ -605,6 +746,17 @@ export function scene(
               shade(tone, 0.96),
             ),
         });
+      if (f.corner) {
+        const sign = f.corner === "left" ? -1 : 1,
+          x = sign * 0.705;
+        parts.push({
+          y: Math.sin(A + rot) * x + Math.cos(A + rot) * 0.83,
+          fn: () => {
+            block(x, 0.815, 0.12, 0.77, 0.7, 0.22, shade(tone, 0.88), 0.07);
+            cushion(x, 0.815, 0.325, 0.77, 0.7, 0.15, tone);
+          },
+        });
+      }
       parts.sort((a, b) => a.y - b.y).forEach((p) => p.fn());
       if (sofa && (top || Math.cos(A + rot) > -0.25))
         for (let i of [-1, 1]) {
@@ -719,6 +871,11 @@ export function scene(
       legs(height);
       block(0, 0, height, u, v, 0.065, chair ? "#87a18a" : oak, 0.07);
       if (chair) block(0, -0.205, height, u, 0.07, 0.45, oak, 0.03);
+    } else if (f.type === "Унитаз") {
+      block(0, -0.255, 0.02, 0.4, 0.19, 0.76, white, 0.05);
+      block(0, 0.09, 0.02, 0.38, 0.51, 0.4, white, 0.19);
+      surface(0, 0.09, 0.43, 0.29, 0.385, "#c5dbde", 0.145);
+      block(0, -0.255, 0.78, 0.08, 0.05, 0.01, "#828c90", 0.02);
     } else if (f.type === "Ванна" || f.type === "Раковина") {
       const ht = f.type === "Ванна" ? 0.59 : 0.84;
       block(0, 0, 0.03, u, v, ht, white, 0.1);

@@ -1,0 +1,678 @@
+main[hidden] {
+  display: none;
+}
+.storageWarning {
+  background: #fff0df;
+  padding: 12px 20px;
+  color: #932e16;
+}
+.intro {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 76px 1fr;
+}
+.introHeader,
+.sampleCaption,
+.intro fieldset > div,
+.begin,
+.local,
+.sampleCaption span,
+.drafting h3,
+.drawTop,
+.drawingActions,
+.mobileDrawing,
+.sizeEdit,
+.sizeEdit label,
+.measurePair {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.introHeader,
+.sampleCaption,
+.drafting h3,
+.drawTop,
+.mobileDrawing {
+  justify-content: space-between;
+}
+.introHeader {
+  padding: 0 4vw;
+  border-bottom: 1px solid var(--line);
+}
+.introHeader button {
+  font-weight: 500;
+  font-size: 15px;
+}
+.introBody {
+  display: grid;
+  grid-template-columns: minmax(480px, 42%) 1fr;
+}
+.intro form {
+  width: min(77%, 420px);
+  margin: auto;
+  padding: 44px 0;
+}
+.intro h1 {
+  font-size: clamp(38px, 3.45vw, 58px);
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+  font-weight: 600;
+}
+.intro p {
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 15px 0 34px;
+  color: #666860;
+}
+.intro label,
+.intro legend {
+  display: block;
+  font-weight: 550;
+  font-size: 15px;
+  margin: 21px 0 0;
+  padding: 0;
+}
+.intro input,
+.drafting select,
+.drafting input,
+.sizeEdit input,
+.sizeEdit select {
+  border: 1px solid #d5d6cf;
+  background: white;
+  border-radius: 7px;
+  min-width: 0;
+  width: 100%;
+  font-size: 16px;
+  font-weight: 400;
+  padding: 12px 13px;
+  margin-top: 9px;
+}
+.intro input {
+  height: 48px;
+}
+.intro input:invalid:not(:focus) {
+  outline: none;
+}
+.intro input::placeholder {
+  color: #8b8c85;
+}
+.intro fieldset {
+  border: 0;
+  padding: 0;
+  margin: 23px 0 25px;
+  min-width: 0;
+}
+.intro fieldset > div {
+  margin-top: 9px;
+}
+.intro fieldset button {
+  flex: 1;
+  border: 1px solid var(--line);
+  font-size: 15px;
+  height: 47px;
+  gap: 9px;
+}
+.intro fieldset button[aria-pressed="true"],
+.toolList button[aria-pressed="true"],
+.roomChoices button[aria-pressed="true"] {
+  color: #b73f18;
+  background: #fff3ec;
+  border-color: #dc6539;
+}
+.intro small {
+  font-size: 13px;
+  color: #70726b;
+  display: block;
+  margin-top: 10px;
+  line-height: 1.4;
+}
+.begin {
+  background: #cf4b1b;
+  color: white;
+  justify-content: center;
+  font-size: 16px;
+  padding: 15px 16px;
+  width: 100%;
+  font-weight: 500;
+  border-radius: 8px;
+}
+.begin:hover {
+  background: #b73c13;
+}
+.local {
+  justify-content: center;
+  font-size: 13px;
+  margin-top: 17px;
+  color: #6f706b;
+  gap: 7px;
+}
+.local svg {
+  width: 16px;
+}
+.sample {
+  position: relative;
+  min-height: 380px;
+  background:
+    radial-gradient(circle, #d2d1c9 0.8px, transparent 1px) center/18px 18px,
+    #f6f5ef;
+  border-left: 1px solid var(--line);
+}
+.sample canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.sample .views {
+  position: absolute;
+  top: 28px;
+  left: 30px;
+  z-index: 1;
+}
+.sampleCaption {
+  position: absolute;
+  bottom: 26px;
+  left: 30px;
+  right: 30px;
+  font-size: 14px;
+  color: #6c6e66;
+  pointer-events: none;
+}
+.sampleCaption span:first-child {
+  color: var(--ink);
+  font-weight: 550;
+  font-size: 16px;
+}
+.projectlist button div {
+  text-align: left;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.projectlist button span {
+  white-space: nowrap;
+}
+.projectlist button small {
+  display: block;
+  color: var(--mute);
+}
+.drafting {
+  min-height: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: clamp(202px, 17.5vw, 295px) minmax(0, 1fr) clamp(
+      260px,
+      21vw,
+      340px
+    );
+}
+.drawLeft {
+  border-right: 1px solid var(--line);
+}
+.drawRight {
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+.drafting h3 {
+  font-size: 17px;
+  letter-spacing: -0.4px;
+}
+.drafting h3 span {
+  color: var(--mute);
+  font-weight: 400;
+  font-size: 14px;
+}
+.toolList,
+.roomChoices,
+.layerList {
+  margin: 18px 0 12px;
+  display: grid;
+  gap: 5px;
+}
+.toolList button,
+.roomChoices button,
+.layerList button {
+  justify-content: flex-start;
+  padding: 11px;
+  gap: 11px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 500;
+}
+.layerList,
+.properties {
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+}
+.layerList h3 {
+  margin-bottom: 10px;
+}
+.layerList button {
+  color: #4d514b;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-weight: 400;
+  flex-direction: row-reverse;
+}
+.layerList button[aria-pressed="false"] {
+  opacity: 0.45;
+}
+.roomChoices button {
+  justify-content: space-between;
+  border-color: var(--line);
+  font-weight: 500;
+}
+.roomChoices button span {
+  font-size: 13px;
+  font-weight: 400;
+}
+.addContour,
+.toDraw {
+  color: #bc461b;
+  justify-content: flex-start;
+  font-weight: 500;
+}
+.toDraw {
+  margin: -4px 0 10px;
+  font-size: 13px;
+  padding: 4px 0;
+}
+.properties {
+  padding-bottom: 25px;
+}
+.properties label,
+.properties p {
+  display: block;
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.properties input,
+.properties select {
+  font-size: 14px;
+  color: var(--ink);
+  padding: 9px;
+  margin: 5px 0 14px;
+}
+.properties h3 {
+  margin-bottom: 15px;
+}
+.properties button {
+  padding: 9px 0;
+  display: flex;
+  justify-content: flex-start;
+  font-size: 14px;
+}
+.properties .erase {
+  color: #ac3e20;
+}
+.proceed {
+  margin-top: auto;
+  font-size: 15px;
+  border-radius: 7px;
+  padding: 13px 6px;
+}
+.drawingPaper {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f7f7f3;
+}
+.floor {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  stroke-width: 1;
+  user-select: none;
+}
+.floor[data-tool="Выбрать"] {
+  cursor: default;
+}
+.floor[data-tool="Выбрать"] [data-room] {
+  cursor: move;
+}
+.floor[data-tool="Сдвиг"] {
+  cursor: grab;
+}
+.floor text {
+  font-family: "Golos Text Variable", sans-serif;
+  fill: #353a35;
+  stroke: #fffdf9;
+  stroke-width: 3;
+  paint-order: stroke;
+  text-anchor: middle;
+  pointer-events: none;
+  font-weight: 550;
+}
+.floor .length {
+  font-size: 12px;
+  dominant-baseline: central;
+  font-weight: 450;
+}
+.floor tspan {
+  font-weight: 400;
+  fill: #60635c;
+}
+.drawTop {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  background: white;
+}
+.drawTop select {
+  width: auto;
+  margin: 0;
+  padding: 7px;
+  font-size: 14px;
+}
+.drawTop span {
+  color: var(--mute);
+  font-size: 13px;
+}
+.drawNote,
+.warn {
+  font-size: 14px;
+  color: var(--mute);
+  text-align: center;
+  line-height: 1.4;
+  background: white;
+  padding: 15px;
+  border-top: 1px solid var(--line);
+}
+.warn,
+.drawNote[data-error="true"] {
+  color: #ac411d;
+}
+.mobileDrawing,
+.drawingPaper > .proceed,
+.drawScrim {
+  display: none;
+}
+.sizeEdit {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.sizeEdit label {
+  gap: 4px;
+  font-size: 13px;
+}
+.sizeEdit input,
+.sizeEdit select {
+  font-size: 13px;
+  width: 50px;
+  padding: 6px 3px;
+  text-align: center;
+  margin: 0;
+}
+.sizeEdit select {
+  width: auto;
+  max-width: 140px;
+}
+.objmeta {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.objmeta b {
+  font-size: 12px;
+}
+.tools:has(.sizeEdit) {
+  height: auto;
+  min-height: 155px;
+}
+@media (min-width: 1001px) and (max-width: 1180px) {
+  nav {
+    gap: 14px;
+  }
+  .projectSwitcher span {
+    max-width: 94px;
+  }
+  .headright .save {
+    margin-left: 0;
+  }
+  .sizeEdit {
+    gap: 6px;
+  }
+}
+@media (max-width: 1000px) {
+  .introBody {
+    grid-template-columns: minmax(415px, 49%) 1fr;
+  }
+  .sampleCaption span + span {
+    display: none;
+  }
+  .intro form {
+    width: 83%;
+  }
+  .drafting {
+    display: flex;
+    position: relative;
+  }
+  .drawingPaper {
+    flex: 1;
+  }
+  .drawingPaper > .proceed,
+  .mobileDrawing {
+    display: flex;
+  }
+  .mobileDrawing {
+    background: white;
+    border-bottom: 1px solid var(--line);
+    padding: 4px 8px;
+  }
+  .drawingPaper > .proceed {
+    width: calc(100% - 24px);
+    align-self: center;
+    margin: 0 0 12px;
+  }
+  .drafting aside {
+    display: none;
+  }
+  .drafting[data-open="layers"] .drawLeft,
+  .drafting[data-open="rooms"] .drawRight {
+    display: block;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(82vw, 305px);
+    z-index: 6;
+  }
+  .drafting[data-open="rooms"] .drawRight {
+    inset: 0 0 0 auto;
+  }
+  .drafting[data-open]:not([data-open=""]) .drawScrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    background: #15181360;
+    border-radius: 0;
+  }
+  .drawTop {
+    padding: 7px 10px;
+    gap: 4px;
+  }
+  .drawNote,
+  .warn {
+    font-size: 13px;
+    padding: 9px;
+  }
+  .drawTop .zooms button {
+    min-width: 30px;
+    height: 32px;
+  }
+  .drawTop .drawingActions {
+    gap: 2px;
+  }
+  .drawingActions button {
+    font-size: 13px;
+    padding: 8px;
+    gap: 4px;
+  }
+  nav {
+    gap: 10px;
+  }
+  .top .projectSwitcher span {
+    max-width: 100px;
+  }
+}
+@media (max-width: 900px) {
+  .top nav button svg {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .intro {
+    grid-template-rows: 58px 1fr;
+  }
+  .introHeader {
+    padding-inline: 16px;
+  }
+  .introHeader button {
+    font-size: 13px;
+  }
+  .introBody {
+    display: flex;
+    flex-direction: column;
+  }
+  .intro form {
+    padding: 32px 0 24px;
+    width: min(90%, 435px);
+  }
+  .intro h1 {
+    font-size: 36px;
+  }
+  .intro p {
+    font-size: 15px;
+    margin: 10px 0 18px;
+  }
+  .intro label,
+  .intro fieldset {
+    margin-top: 16px;
+  }
+  .intro small {
+    font-size: 12px;
+  }
+  .sample {
+    min-height: 330px;
+    flex: 1;
+    border-top: 1px solid var(--line);
+  }
+  .sample .views {
+    left: 12px;
+    top: 11px;
+  }
+  .sampleCaption {
+    bottom: 12px;
+    left: 12px;
+  }
+  .sampleCaption span:first-child {
+    font-size: 14px;
+  }
+}
+@media (max-width: 480px) {
+  .top nav {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .top nav button {
+    font-size: 13px;
+  }
+  .top .projectSwitcher span {
+    max-width: 26vw;
+  }
+  .sizeEdit {
+    gap: 6px;
+  }
+  .sizeEdit label {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .sizeEdit input {
+    width: 38px;
+  }
+  .sizeEdit select {
+    max-width: 100px;
+  }
+  .tools:has(.sizeEdit) {
+    min-height: 152px;
+    padding: 10px;
+  }
+  .drawTop .drawingActions svg {
+    display: none;
+  }
+  .drawTop select {
+    font-size: 13px;
+    padding: 6px;
+  }
+}
+@media (max-height: 610px) {
+  .drafting {
+    min-height: 530px;
+  }
+}
+.draftSteps p {
+  font-size: 14px;
+  color: var(--mute);
+  line-height: 1.5;
+  margin: 12px 0 26px;
+}
+.draftSteps div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+.draftSteps h3 + div {
+  margin-top: 12px;
+}
+.intro fieldset button {
+  padding-inline: 3px;
+  gap: 6px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .intro fieldset > div {
+    gap: 5px;
+  }
+  .intro fieldset button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 374px) {
+  .intro fieldset button svg {
+    display: none;
+  }
+  .drawingActions button {
+    padding: 7px 4px;
+    font-size: 12px;
+  }
+}
+.closeDrawing {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .closeDrawing {
+    display: flex;
+    float: right;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line);
+    margin: -6px -4px 6px 8px;
+  }
+  .drawRight .roomChoices,
+  .drawLeft .toolList {
+    clear: both;
+  }
+  .drafting aside {
+    overflow-y: auto;
+  }
+}

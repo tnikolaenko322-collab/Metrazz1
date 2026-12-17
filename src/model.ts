@@ -1,3 +1,4 @@
+import { polygon, signedArea, type Shape, type Point } from "./geometry";
 import { layout, fit } from "./layout";
 import { priceOf } from "./market";
 export const rooms = [
@@ -19,6 +20,9 @@ export type Furniture = {
   y: number;
   angle: number;
   example?: boolean;
+  width?: number;
+  depth?: number;
+  corner?: "left" | "right";
 };
 export type Item = {
   id: string;
@@ -40,6 +44,7 @@ export type Room = {
   edits: Record<string, Partial<Item>>;
   extra: (Item & { mode: Mode })[];
   furn: Furniture[];
+  shape?: Shape;
 };
 export type Project = {
   id: string;
@@ -50,6 +55,10 @@ export type Project = {
   reserve: number;
   currency: string;
   previousCurrency?: string;
+  client?: string;
+  draft?: { points: Point[]; replace?: string; blank?: boolean };
+  activeRoom?: string;
+  view?: string;
   bought: string[];
   shopping: {
     id: string;
@@ -170,7 +179,7 @@ const moving: Def[] = [
 ];
 export const defs = (mode: Mode) => (mode === "Ремонт" ? repair : moving);
 export const round = (n: number) => Math.round(n * 100) / 100;
-export const area = (r: Room) => round(r.w * r.h);
+export const area = (r: Room) => round(Math.abs(signedArea(polygon(r))));
 export function makeRoom(type = rooms[0]): Room {
   return {
     id: uid(),
@@ -250,7 +259,7 @@ export const amount = (r: Item) => round(r.price * r.qty);
 export const num = (n: number, d = 0) =>
   n.toLocaleString("ru-RU", { maximumFractionDigits: d });
 
-export const storage = "metrazh-projects-v3";
+export const storage = "metrazh-projects-v4";
 function migrateCurrency(p: Project): Project {
   const rate: Record<string, number> = {
     $: 3.0228,
@@ -284,21 +293,43 @@ function migrateCurrency(p: Project): Project {
     })),
   };
 }
-export function restore(): Project[] {
+const keys = [
+  storage,
+  storage + "-backup",
+  "metrazh-projects-v3",
+  "metrazh-projects-v2",
+  "metrazh-projects-v1",
+];
+export function firstVisit() {
   try {
-    const saved = localStorage.getItem(storage);
-    const p = JSON.parse(
-      saved ??
-        localStorage.getItem("metrazh-projects-v2") ??
-        localStorage.getItem("metrazh-projects-v1") ??
-        "[]",
-    );
-    if (
-      Array.isArray(p) &&
-      p.length &&
-      p.every((v) => v.rooms?.length && v.id && Array.isArray(v.shopping))
-    )
-      return saved ? p : p.map(migrateCurrency);
-  } catch {}
+    return !keys.some((k) => localStorage.getItem(k));
+  } catch {
+    return true;
+  }
+}
+export function restore(): Project[] {
+  for (const key of keys) {
+    try {
+      const saved = localStorage.getItem(key);
+      if (!saved) continue;
+      const values = JSON.parse(saved);
+      if (
+        Array.isArray(values) &&
+        values.length &&
+        values.every(
+          (p) =>
+            p.id &&
+            Array.isArray(p.shopping) &&
+            p.rooms?.length &&
+            p.rooms.every(
+              (r: Room) => r.id && r.w > 0 && r.h > 0 && Array.isArray(r.furn),
+            ),
+        )
+      )
+        return key.endsWith("-v1") || key.endsWith("-v2")
+          ? values.map(migrateCurrency)
+          : values;
+    } catch {}
+  }
   return [demo()];
 }
